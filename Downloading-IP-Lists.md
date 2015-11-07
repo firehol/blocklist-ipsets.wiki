@@ -1,5 +1,12 @@
 We suggest to use FireHOL's `update-ipsets` for downloading IP Lists directly from their sources.
 
+> **IMPORTANT**
+>
+> You should not use the ipsets in this repo in production systems.
+> The ipsets in this repo are updated from my home linux server. This is not a reliable solution. Although I try to keep my linux box online, I cannot guarantee the ipsets in this repo will always be up to date. **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
+
+This is why `update-ipsets` exists in the FireHOL repo.
+
 # Install update-ipsets
 
 To use it you need to install FireHOL. The FireHOL distribution includes `update-ipsets` and `iprange`. The later is a C binary required by `update-ipsets`.
