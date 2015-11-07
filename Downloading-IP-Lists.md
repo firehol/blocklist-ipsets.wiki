@@ -1,5 +1,3 @@
-We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources.
-
 > **IMPORTANT**
 >
 > You should not use the ipsets in this repo in production systems.
@@ -7,7 +5,7 @@ We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloadin
 >
 > **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
 
-This is why `update-ipsets` exists in the [FireHOL repo](https://github.com/firehol/firehol/).
+We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources. This is why `update-ipsets` exists in the [FireHOL repo](https://github.com/firehol/firehol/).
 
 # Install update-ipsets
 
