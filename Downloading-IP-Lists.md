@@ -76,7 +76,7 @@ You can put this command in a cron job, to run every 5-15 mins, to update the IP
 
 > `update-ipsets` is smart enough to download IP lists only when they are expected to be updated.
 
-For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification date/time of the last **downloaded file**.
+For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification date/time of the last **downloaded file**. The download process is made so that the maintainer's file modification date/time is mirrored with the file contents.
 
 `update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
 
