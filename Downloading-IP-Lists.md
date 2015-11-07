@@ -125,13 +125,15 @@ cd firehol.git
 cd sbin
 make -o iprange -O3 -pthread iprange.c
 
+# you will have to install iprange
+sudo cp iprange /usr/bin/
+
 # In the same directory there is a file called update-ipsets.in
 # You need to change its configuration though:
 
 mkdir "$HOME/ipsets"
 
 cat >update-ipsets.conf <<EOF
-IPRANGE_CMD="$HOME/firehol.git/sbin/iprange"
 BASE_DIR="$HOME/ipsets/"
 RUN_PARENT_DIR="$HOME"
 WEB_DIR=
