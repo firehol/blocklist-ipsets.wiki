@@ -125,16 +125,13 @@ cd firehol.git
 cd sbin
 make -o iprange -O3 -pthread iprange.c
 
-# Now you should have an iprange binary in the current directory
-# This has to be in the system path:
-sudo cp iprange /usr/bin/
-
 # In the same directory there is a file called update-ipsets.in
 # You need to change its configuration though:
 
 mkdir "$HOME/ipsets"
 
 cat >update-ipsets.conf <<EOF
+IPRANGE_CMD="$HOME/firehol.git/sbin/iprange"
 BASE_DIR="$HOME/ipsets/"
 RUN_PARENT_DIR="$HOME"
 WEB_DIR=
@@ -142,7 +139,13 @@ LIB_DIR=
 EOF
 
 # Now you can run it like this:
+./update-ipsets.in -f update-ipsets.conf enable dshield
+
+# To update the enabled IP lists:
 ./update-ipsets.in -f update-ipsets.conf
+
 ```
+
+Using the above procedure, the downloaded ipsets will be saved in `$HOME/ipsets`.
 
 When `update-ipsets` is not run as root, it will not even attempt to change the ipsets in kernel.
