@@ -37,6 +37,8 @@ cd firehol.git
 ./configure --prefix=/usr --disable-man --disable-doc
 
 # make sure configure completes successfully
+# (of course you can omit --disable-man and --disable-doc if you like
+# man and doc generation have a few more package dependencies)
 
 # install it
 make CFLAGS="-O3" install
