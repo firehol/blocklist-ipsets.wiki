@@ -93,10 +93,11 @@ This update is done as follows:
 
 1. `update-ipsets` sees that an ipset named after the downloaded IP list exists
 2. it downloads the IP list from the maintainer
-3. it processes it to extract the content of the ipset
-4. it creates a temporary ipset in kernel to load it
-5. loads it to kernel at the temporary ipset created
-6. swaps the temporary and the production ipsets in memory - this is an atomic operation that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is still untouched)
+3. it processes it to extract the content of the ipset (the result is saved in `/etc/firehol/ipsets/` as `NAME.ipset` or `NAME.netset` depending on its contents)
+4. it creates a **temporary ipset** in kernel to load it
+5. loads it to kernel to the **temporary ipset** created
+6. swaps the temporary and the production ipsets in memory - this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
+7. it deleted the **temporary ipset**
 
 If at any step there is a failure, the operation is aborted and a message is sent to syslog.
 
