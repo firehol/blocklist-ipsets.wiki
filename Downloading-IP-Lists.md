@@ -1,0 +1,88 @@
+We suggest to use FireHOL's `update-ipsets` for downloading IP Lists directly from their sources.
+
+# Install update-ipsets
+
+To use it you need to install FireHOL. The FireHOL distribution includes `update-ipsets` and `iprange`. The later is a C binary required by `update-ipsets`.
+
+This is a quick guide:
+
+```sh
+# become root
+sudo su
+
+# cd to /opt (or any other directory you like):
+cd /opt
+
+# download FireHOL source
+git clone https://github.com/firehol/firehol.git firehol.git
+
+# cd to it:
+cd firehol.git
+
+# configure it:
+./autogen.sh
+
+# make sure autogen.sh completes successfully
+
+# then run:
+./configure --prefix=/usr --disable-man --disable-doc
+
+# make sure configure completes successfully
+
+# install it
+make CFLAGS="-O3" install
+
+# make sure it completes successfully.
+```
+
+The above will also install FireHOL, but you are not required to use it if you already use another firewall.
+
+---
+
+# Using update-ipsets
+
+Once FireHOL is installed you can run `update-ipsets` to download all the IP lists you need.
+
+For example to download `dshield` you should run:
+
+```sh
+update-ipsets enable dshield
+```
+
+You can enable multiple IP lists at once:
+
+```sh
+update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
+```
+
+Then, to download all the enabled lists, run:
+
+```
+update-ipsets
+```
+
+You can put this command in cron to run every 10 mins, to update the IP lists. `update-ipsets` is smart enough to download IP lists only when they are expected to be updated. For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification time of the **downloaded file**.
+
+`update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
+
+- `dshield.source` - the file downloaded from the IP list maintainer
+- `dshield.netset` (or `.ipset` depending on the IP list type) - the final processed and normalized file
+
+# Updating the ipset in kernel
+
+`update-ipsets` will do this by itself.
+
+If it finds an ipset named `dshield` it will update automatically when the `dshield` file is updated.
+
+This update is done as follows:
+
+1. `update-ipsets` sees that an ipset named after the downloaded IP list exists
+2. it downloads the IP list from the maintainer
+3. it processes it to extract the content of the ipset
+4. it creates a temporary ipset in kernel to load it
+5. loads it to kernel at the temporary ipset created
+6. swaps the temporary and the production ipsets in memory
+
+If at any step there is a failure, the operation is aborted and a message is sent to syslog.
+
+
