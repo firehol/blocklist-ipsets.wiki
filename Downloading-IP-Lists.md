@@ -72,7 +72,7 @@ You can put this command in cron to run every 10 mins, to update the IP lists. `
 
 `update-ipsets` will do this by itself.
 
-If it finds an ipset named `dshield` it will update automatically when the `dshield` file is updated.
+If it finds an ipset named with the name of an IP list, it will update it automatically when the IP List is updated.
 
 This update is done as follows:
 
@@ -84,5 +84,4 @@ This update is done as follows:
 6. swaps the temporary and the production ipsets in memory
 
 If at any step there is a failure, the operation is aborted and a message is sent to syslog.
-
 
