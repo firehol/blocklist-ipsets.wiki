@@ -1,4 +1,4 @@
-We suggest to use FireHOL's `update-ipsets` for downloading IP Lists directly from their sources.
+We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources.
 
 > **IMPORTANT**
 >
@@ -7,7 +7,7 @@ We suggest to use FireHOL's `update-ipsets` for downloading IP Lists directly fr
 >
 > **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
 
-This is why `update-ipsets` exists in the FireHOL repo.
+This is why `update-ipsets` exists in the [FireHOL repo](https://github.com/firehol/firehol/).
 
 # Install update-ipsets
 
@@ -46,13 +46,13 @@ make CFLAGS="-O3" install
 # make sure it completes successfully.
 ```
 
-The above will also install FireHOL, but you are not required to use it if you already use another firewall.
+The above will also install [FireHOL](http://firehol.org), but you are not required to use it if you already use another firewall.
 
 ---
 
 # Using update-ipsets
 
-Once FireHOL is installed you can run `update-ipsets` to download all the IP lists you need.
+Once [FireHOL](http://firehol.org) is installed you can run `update-ipsets` to download all the IP lists you need.
 
 For example to download `dshield` you should run:
 
@@ -102,4 +102,4 @@ If at any step there is a failure, the operation is aborted and a message is sen
 
 The whole operation has been designed so that there will be no disruption at all at your firewall.
 
-Keep in mind that the above is not FireHOL specific. `update-ipsets` will update the ipset in kernel even if they are created by hand or another netfilter based firewall solution.
+Keep in mind that the above is not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution.
