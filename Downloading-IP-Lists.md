@@ -104,3 +104,43 @@ If at any step there is a failure, the operation is aborted (all temporary resou
 The whole operation has been designed so that there will be no disruption at all at your firewall.
 
 Keep in mind that the above is not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution.
+
+# Running update-ipsets as non-root
+
+If you don't want to install [FireHOL](http://firehol.org) (I don't see why, but anyway), here is a process:
+
+```
+# cd to your home
+cd
+
+# download firehol
+git clone https://github.com/firehol/firehol.git firehol.git
+
+# cd to it
+cd firehol.git
+
+# you cannot configure and build it - it will most probably fail
+
+# use this:
+cd sbin
+make -o iprange -O3 -pthread iprange.c
+
+# Now you should have an iprange binary in the current directory
+# This has to be in the system path:
+sudo cp iprange /usr/bin/
+
+# In the same directory there is a file called update-ipsets.in
+# You need to change its configuration though:
+
+cat >update-ipsets.conf <<EOF
+BASE_DIR="/home/user/ipsets/"
+RUN_PARENT_DIR="/home/user"
+WEB_DIR=
+LIB_DIR=
+EOF
+
+# Now you can run it like this:
+./update-ipsets.in -f update-ipsets.conf
+```
+
+When `update-ipsets` is not run as root, it will not even attempt to change the ipsets in kernel.
