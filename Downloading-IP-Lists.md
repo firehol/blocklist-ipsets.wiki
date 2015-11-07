@@ -72,14 +72,18 @@ Then, to download all the enabled lists, run:
 update-ipsets
 ```
 
-You can put this command in cron to run every 10 mins, to update the IP lists. `update-ipsets` is smart enough to download IP lists only when they are expected to be updated. For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification time of the **downloaded file**.
+You can put this command in a cron job, to run every 5-15 mins, to update the IP lists.
+
+> `update-ipsets` is smart enough to download IP lists only when they are expected to be updated.
+
+For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification date/time of the last **downloaded file**.
 
 `update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
 
 - `dshield.source` - the file downloaded from the IP list maintainer
 - `dshield.netset` (or `.ipset` depending on the IP list type) - the final processed and normalized file
 
-# Updating the ipset in kernel
+# Updating the ipsets in kernel
 
 `update-ipsets` will do this by itself.
 
@@ -92,7 +96,10 @@ This update is done as follows:
 3. it processes it to extract the content of the ipset
 4. it creates a temporary ipset in kernel to load it
 5. loads it to kernel at the temporary ipset created
-6. swaps the temporary and the production ipsets in memory
+6. swaps the temporary and the production ipsets in memory - this is an atomic operation that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is still untouched)
 
 If at any step there is a failure, the operation is aborted and a message is sent to syslog.
 
+The whole operation has been designed so that there will be no disruption at all at your firewall.
+
+Keep in mind that the above is not FireHOL specific. `update-ipsets` will update the ipset in kernel even if they are created by hand or another netfilter based firewall solution.
