@@ -109,7 +109,7 @@ Keep in mind that the above is not [FireHOL](http://firehol.org) specific. `upda
 
 If you don't want to install [FireHOL](http://firehol.org) (I don't see why, but anyway), here is a process:
 
-```
+```sh
 # cd to your home
 cd
 
