@@ -99,7 +99,7 @@ This update is done as follows:
 6. swaps the temporary and the production ipsets in memory - this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
 7. it deleted the **temporary ipset**
 
-If at any step there is a failure, the operation is aborted and a message is sent to syslog.
+If at any step there is a failure, the operation is aborted (all temporary resources used are released) and a message is sent to syslog.
 
 The whole operation has been designed so that there will be no disruption at all at your firewall.
 
