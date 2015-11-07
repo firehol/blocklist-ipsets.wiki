@@ -132,9 +132,11 @@ sudo cp iprange /usr/bin/
 # In the same directory there is a file called update-ipsets.in
 # You need to change its configuration though:
 
+mkdir "$HOME/ipsets"
+
 cat >update-ipsets.conf <<EOF
-BASE_DIR="/home/user/ipsets/"
-RUN_PARENT_DIR="/home/user"
+BASE_DIR="$HOME/ipsets/"
+RUN_PARENT_DIR="$HOME"
 WEB_DIR=
 LIB_DIR=
 EOF
