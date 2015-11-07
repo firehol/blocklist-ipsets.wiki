@@ -83,21 +83,30 @@ For example, it knows that `dshield` is updated every 15 minutes, so it will not
 - `dshield.source` - the file downloaded from the IP list maintainer
 - `dshield.netset` (or `.ipset` depending on the IP list type) - the final processed and normalized file
 
+---
+
 # Updating the ipsets in kernel
 
 `update-ipsets` will do this by itself.
 
 If it finds an ipset named with the name of an IP list, it will update it automatically when the IP List is updated.
 
-This update is done as follows:
+`update-ipsets` goes through the following procedure for each IP list:
 
-1. `update-ipsets` sees that an ipset named after the downloaded IP list exists
-2. it downloads the IP list from the maintainer
-3. it processes it to extract the content of the ipset (the result is saved in `/etc/firehol/ipsets/` as `NAME.ipset` or `NAME.netset` depending on its contents)
-4. it creates a **temporary ipset** in kernel to load it
-5. loads it to kernel to the **temporary ipset** created
-6. swaps the temporary and the production ipsets in memory - this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
-7. it deleted the **temporary ipset**
+1. [x] download the IP list from the maintainer
+   (the downloaded file is saved in `/etc/firehol/ipsets` as `NAME.source` - it has the modification date/time of the same file at the maintainer's site)
+
+2. [x] process it to extract / normalize its content
+   (the result is saved in `/etc/firehol/ipsets` as `NAME.ipset` or `NAME.netset` depending on its contents)
+
+3. [x] if an ipset with the same NAME already exists in kernel, then do all the following:
+
+4. [x] create a **temporary ipset** in kernel
+
+5. [x] load the contents of NAME.ipset or NAME.netset to the **temporary ipset**
+
+6. [x] swap the temporary and the production ipsets in kernel
+   this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
 
 If at any step there is a failure, the operation is aborted (all temporary resources used are released) and a message is sent to syslog.
 
@@ -105,9 +114,11 @@ The whole operation has been designed so that there will be no disruption at all
 
 Keep in mind that the above is not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution.
 
+---
+
 # Running update-ipsets as non-root
 
-If you don't want to install [FireHOL](http://firehol.org) (I don't see why, but anyway), here is a process:
+If you don't want to install [FireHOL](http://firehol.org), here is a process:
 
 ```sh
 # cd to your home
