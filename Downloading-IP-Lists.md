@@ -112,7 +112,7 @@ If at any step there is a failure, the operation is aborted (all temporary resou
 
 The whole operation has been designed so that there will be no disruption at all at your firewall.
 
-Keep in mind that the above is not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution.
+Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution. The only condition is to have the same NAME and of course ipset type.
 
 ---
 
