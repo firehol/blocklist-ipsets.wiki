@@ -8,7 +8,7 @@ Run `update-ipsets` to download all the IP lists you need.
 
 `update-ipsets` can be run either as `root` or as any normal user. Check the configuration discussion below for the differences between the two.
 
-To run it as `root` either `sudo su` before, or prefix `sudo` on all commands shown.
+To run it as `root` either `sudo su` before, or prefix `sudo` all commands shown.
 
 Let's enable an IP list, the `dshield` list:
 
