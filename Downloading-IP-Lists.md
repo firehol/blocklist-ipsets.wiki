@@ -8,24 +8,24 @@ Run `update-ipsets` to download all the IP lists you need.
 
 `update-ipsets` can be run either as `root` or as any normal user. Check the configuration discussion below for the differences between the two.
 
-We will give examples for running it as `root`. If you omit `sudo` from all these commands, `update-ipsets` will run as the user running it.
+To run it as `root` either `sudo su` before, or prefix `sudo` on all commands shown.
 
 Let's enable an IP list, the `dshield` list:
 
 ```sh
-sudo update-ipsets enable dshield
+update-ipsets enable dshield
 ```
 
 We can enable multiple IP lists at once:
 
 ```sh
-sudo update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
+update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
 ```
 
 Let's now download all the enabled lists:
 
 ```
-sudo update-ipsets
+update-ipsets
 ```
 
 We can run this command repeatedly. It will not harm. **`update-ipsets` is smart enough to download IP lists only when they are expected to be updated**.
@@ -39,7 +39,7 @@ For example, it knows that `dshield` is updated every 10 minutes, so it will not
 This is how I run `update-ipsets` via cron:
 
 ```sh
-# sudo crontab -e   or   sudo nano /etc/crontab
+# crontab -e   or   nano /etc/crontab
 
 */9 * * * * root update-ipsets >/dev/null 2>&1
 
@@ -61,7 +61,7 @@ In this directory you will have, for each IP list:
 To download all the IP lists known by `update-ipsets`, use this:
 
 ```sh
-sudo update-ipsets --enable-all
+update-ipsets --enable-all
 ```
 
 Then, sit back and watch it download all IP lists (it will take some time).
@@ -72,7 +72,7 @@ You can set the number of parallel DNS queries using this:
 
 ```sh
 export PARALLEL_DNS_QUERIES=50
-sudo update-ipsets
+update-ipsets
 ```
 
 The default is `PARALLEL_DNS_QUERIES=10`.
@@ -132,7 +132,7 @@ The default configuration file for `root` is `/etc/firehol/update-ipsets.conf`. 
 You can override this path using the option `-f`, like this:
 
 ```sh
-sudo update-ipsets -f /path/to/other/configuration/file
+update-ipsets -f /path/to/other/configuration/file
 ```
 
 `update-ipsets` supports these configuration file options:
