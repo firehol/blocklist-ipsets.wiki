@@ -5,13 +5,13 @@
 >
 > **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
 
-We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources. This is why `update-ipsets` exists in the [FireHOL repo](https://github.com/firehol/firehol/).
+We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources.
 
 # Install update-ipsets
 
-To use it you need to install FireHOL. The FireHOL distribution includes `update-ipsets` and `iprange`. The later is a C binary required by `update-ipsets`.
+The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`.
 
-This is a quick guide:
+This is a quick guide to install it:
 
 ```sh
 # become root
@@ -20,7 +20,7 @@ sudo su
 # cd to /opt (or any other directory you like):
 cd /opt
 
-# download FireHOL source
+# download FireHOL source from github
 git clone https://github.com/firehol/firehol.git firehol.git
 
 # cd to it:
@@ -35,8 +35,8 @@ cd firehol.git
 ./configure --prefix=/usr --disable-man --disable-doc
 
 # make sure configure completes successfully
-# (of course you can omit --disable-man and --disable-doc if you like
-# man and doc generation have a few more package dependencies)
+# (of course you can omit --disable-man and --disable-doc
+# though, man and doc generation have a few more package dependencies)
 
 # install it
 make CFLAGS="-O3" install
