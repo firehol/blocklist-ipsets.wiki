@@ -14,7 +14,4 @@ In this site we analyze all IP Lists, to find their history, age of IPs included
 
 # **Downloading IP lists**
 
-Please read the page **[Downloading IP Lists](Downloading-IP-Lists)**.
-
-Using the procedures in this page, you will be able in 5 minutes to download all IP lists to your computer, **directly from the maintainers' sites** and even automatically update them **in kernel**, independently of the firewall you are using!
-
+To download the IP lists to your computer, read the page **[Downloading IP Lists](Downloading-IP-Lists)**.
