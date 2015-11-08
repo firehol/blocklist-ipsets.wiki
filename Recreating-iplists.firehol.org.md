@@ -13,7 +13,7 @@ Here are the data needed:
  * the retention policy data (a histogram), for each ipset
  * the overlaps between all ipsets (a CSV file for each ipset)
  * a description of each ipset in JSON
- * a list of available ipsets (a JSON file)
+ * a list of all available ipsets (a JSON file)
  * a sitemap in XML (for SEO)
 
 `update-ipsets` can provide all these!
