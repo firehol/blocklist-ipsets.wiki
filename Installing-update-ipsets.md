@@ -8,7 +8,7 @@ The following procedure installs [FireHOL](http://firehol.org) to your computer.
 
 ---
 
-# Install update-ipsets (install all of FireHOL)
+# Install update-ipsets (and FireHOL)
 
 The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`.
 
