@@ -118,6 +118,8 @@ The whole operation has been designed so that there will be no disruption at all
 
 Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution. The only condition is to have the same NAME and of course ipset type.
 
+Since `update-ipsets` uses `iprange`, it also optimizes `hash:net` ipsets for optimal kernel performance. For more information about this optimization check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)**.
+
 ---
 
 # Running update-ipsets as non-root
