@@ -66,6 +66,8 @@ curl -o index.html 'http://iplists.firehol.org/index.html'
 curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 ```
 
+These two files are the whole of it. The entire site.
+
 #### Run it!
 
 The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
