@@ -15,11 +15,13 @@ The site needs some data:
 
 `update-ipsets` can provide all these!
 
+---
+
 # How to enable it?
 
-You have to configure two directories and copy a few files from [iplists.firehol.org](http://iplists.firehol.org).
+You have to configure two directories and copy two files from [iplists.firehol.org](http://iplists.firehol.org).
 
-1. WEB_DIR
+#### WEB_DIR
 
     `WEB_DIR` is the directory where the web files will be saved.
     It should be under the directory structure of your web server, so that they can be served.
@@ -34,7 +36,7 @@ WEB_URL="http://yourserver/iplists/?ipset="
 
     The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
 
-2. LIB_DIR
+#### LIB_DIR
 
     `LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
 
@@ -46,7 +48,7 @@ LIB_DIR="/var/lib/update-ipsets"
 
     The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
 
-3. Copy a few files
+#### Copy a few files
 
     Step into `WEB_DIR` and do these:
 
@@ -57,6 +59,8 @@ LIB_DIR="/var/lib/update-ipsets"
     # get typeahead.css
     curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 ```
+
+#### Run it!
 
 The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
 
