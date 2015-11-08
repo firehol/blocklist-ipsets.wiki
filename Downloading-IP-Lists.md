@@ -1,5 +1,7 @@
 You need to have [FireHOL](http://firehol.org)'s `update-ipsets` installed for downloading IP Lists directly from their maintainers. Follow **[Installing update-ipsets](installing-update-ipsets)** to install it.
 
+---
+
 # Using update-ipsets
 
 Once [FireHOL](http://firehol.org) is installed you can run `update-ipsets` to download all the IP lists you need.
@@ -26,6 +28,8 @@ You can run this command repeatedly. It will not harm. **`update-ipsets` is smar
 
 For example, it knows that `dshield` is updated every 10 minutes, so it will not download it again unless there have been 10 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). It will attempt to download it again, only if 10 minutes have passed since the modification date/time of the **downloaded file**.
 
+---
+
 # Periodic Updates - The Cron Job
 
 This is how I run `update-ipsets` via cron:
@@ -45,6 +49,7 @@ In this directory you will have, for each IP list:
 - `NAME.source` - the file downloaded from the IP list maintainer
 - `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
 
+---
 
 # Download all IP Lists
 
