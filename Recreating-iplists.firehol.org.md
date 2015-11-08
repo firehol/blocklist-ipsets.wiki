@@ -1,7 +1,5 @@
 `update-ipsets` maintains the site [iplists.firehol.org](http://iplists.firehol.org) by itself!
 
-Here is how it works:
-
 The site needs some data:
 
  * the evolution data (size over time) for each ipset
@@ -11,7 +9,8 @@ The site needs some data:
  * the retention policy data (a histogram), for each ipset
  * the overlaps between all ipsets (a CSV file for each ipset)
  * a description of each ipset in JSON
- * a list available ipsets (a JSON file)
+ * a list of available ipsets (a JSON file)
+ * a sitemap in XML (for SEO)
 
 `update-ipsets` can provide all these!
 
