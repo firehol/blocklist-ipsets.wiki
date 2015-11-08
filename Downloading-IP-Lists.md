@@ -130,23 +130,39 @@ sudo update-ipsets -f /path/to/other/configuration/file
 
 ### BASE_DIR
 
-`BASE_DIR` states the directory ipset files should be stored. The default is `/etc/firehol/ipsets`.
+`BASE_DIR` states the directory ipset files should be stored.
+
+* When run as `root`, the default is `/etc/firehol/ipsets`.
+* When run as any other user, the default is `~/ipsets`.
 
 ### RUN_PARENT_DIR
 
-`RUN_PARENT_DIR` states the directory to save the lock file. The lock file prevents running multiple `update-ipsets` concurrently. The default is `/var/run`.
+`RUN_PARENT_DIR` states the directory to save the lock file. The lock file prevents running multiple `update-ipsets` concurrently.
+
+* When run as `root`, the default is `/var/run`.
+* When run as any other user, the default is `~/.update-ipsets`.
 
 ### TMP_DIR
 
-`TMP_DIR` states the directory to save temporary files. A new directory named `update-ipsets-XXXXXXX` will be created in `TMP_DIR` during each run. The default is `/tmp`.
+`TMP_DIR` states the directory to save temporary files. A new directory named `update-ipsets-XXXXXXX` will be created in `TMP_DIR` during each run.
+
+The default is `/tmp`.
 
 ### HISTORY_DIR
 
-`HISTORY_DIR` is used for storing the aggregation log for IP lists that need one. The default is `/etc/firehol/ipsets/history`.
+`HISTORY_DIR` is used for storing the aggregation log for IP lists that need one.
+
+* When run as `root`, the default is `/etc/firehol/ipsets/history`.
+* When run as any other user, the default is `~/ipsets/history`.
 
 ### ERRORS_DIR
 
-`ERRORS_DIR` is used for storing downloaded IP list files that failed to be processed. The default is `/etc/firehol/ipsets/errors`. If you set it to empty, this feature will be disabled.
+`ERRORS_DIR` is used for storing downloaded IP list files that failed to be processed.
+
+* When run as `root`, the default is `/etc/firehol/ipsets/errors`.
+* When run as any other user, the default is `~/ipsets/errors`.
+
+If you set it to empty, this feature will be disabled.
 
 ### MAX_CONNECT_TIME
 
