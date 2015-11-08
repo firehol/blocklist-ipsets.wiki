@@ -76,7 +76,7 @@ You can keep your `update-ipsets` command running as before (e.g. in cron). You 
 
 #### Publish it!
 
-If you want to publish in github-pages, `update-ipsets` can help in this area too!
+If you want to publish it at github-pages, `update-ipsets` can help in this area too!
 
 Step into `WEB_DIR` and do:
 
