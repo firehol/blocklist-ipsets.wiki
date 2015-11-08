@@ -34,6 +34,19 @@ For example, it knows that `dshield` is updated every 10 minutes, so it will not
 
 ---
 
+# Where are the ipsets?
+
+When run as `root`, `update-ipsets` keeps its files in `/etc/firehol/ipsets`. Otherwise they will be in `~/ipsets`.
+
+In this directory you will have, for each IP list:
+
+- `NAME.source` - the file downloaded from the IP list maintainer
+- `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
+
+You can set [[BASE_DIR|BASE_DIR]] to change the path where files are saved.
+
+---
+
 # Periodic Updates - The Cron Job
 
 This is how I run `update-ipsets` via cron:
@@ -46,13 +59,6 @@ This is how I run `update-ipsets` via cron:
 ```
 
 I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter. Avoid using 5, 10, 15, 20, etc. If all of us choose, let's say 10, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20 avoiding 5, 10, 15 and 20.
-
-when run as `root`, `update-ipsets` keeps its files in `/etc/firehol/ipsets`. Otherwise they will be in `~/ipsets`.
-
-In this directory you will have, for each IP list:
-
-- `NAME.source` - the file downloaded from the IP list maintainer
-- `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
 
 ---
 
