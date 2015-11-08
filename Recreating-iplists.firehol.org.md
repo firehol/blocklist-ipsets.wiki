@@ -71,4 +71,7 @@ We do this with the `-r` option:
 update-ipsets -r
 ```
 
-That's all! Now go to your web server and check it. You have the site too!
+That's all! Now go to your web server and check it.
+
+**You have the site too!**
+
