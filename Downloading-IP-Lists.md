@@ -181,7 +181,7 @@ failed try|next try in minutes
 *9*|**80** = 20 * 4
 *10*|**100** = 20 * 5
 
-So, `update-ipsets` while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS` favours the ipset, hopping the maintainer will fix the problem soon. If the fail count goes above `IGNORE_REPEATING_DOWNLOAD_ERRORS` then `update-ipsets` delays the update every time more, to avoid stalling the whole process due to poorly maintained download sites.
+So, while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS`, `update-ipsets` favours the ipset, hopping the maintainer will fix the problem soon. If the fail count goes above `IGNORE_REPEATING_DOWNLOAD_ERRORS` then `update-ipsets` delays the update every time more, to avoid stalling the whole process due to poorly maintained download sites.
 
 ### PARALLEL_DNS_QUERIES
 
