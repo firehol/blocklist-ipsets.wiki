@@ -39,6 +39,9 @@ WEB_URL="http://yourserver/iplists/?ipset="
 
 The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
 
+If you are not running `update-ipsets` as `root`, set `WEB_OWNER` to your username.
+
+
 #### LIB_DIR
 
 `LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
