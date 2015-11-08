@@ -162,7 +162,9 @@ sudo update-ipsets -f /path/to/other/configuration/file
 
 Let's take an example:
 
-> IP list X has a refresh frequency of 20 minutes. The web server of the maintainer is down, so we cannot download it. We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=5`.
+> IP list X has a refresh frequency of 20 minutes. The web server of the maintainer has issues and force us to timeout, slowing down the whole process.
+>
+> We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=5`.
 
 This is what will happen:
 
@@ -178,3 +180,22 @@ failed try|next try in minutes
 *8*|**60** = 20 * 3
 *9*|**80** = 20 * 4
 *10*|**100** = 20 * 5
+
+So, `update-ipsets` while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS` favours the ipset, hopping the maintainer will fix the problem soon. If the fail count goes above `IGNORE_REPEATING_DOWNLOAD_ERRORS` then `update-ipsets` delays the update every time more, to avoid stalling the whole process due to poorly maintained download sites.
+
+### PARALLEL_DNS_QUERIES
+
+`PARALLEL_DNS_QUERIES` gives the number of threads `update-ipsets` will spawn for resolving hostnames found in downloaded IP lists. The default is `10`.
+
+(keep in mind this is a feature of `iprange`, but the parameter is used by `update-ipsets` to configure `iprange` properly).
+
+Keep in mind that increasing this too much may hit a quota on the name server, while lowering it too much may delay the whole process.
+
+
+### IPSET_REDUCE_FACTOR and IPSET_REDUCE_ENTRIES
+
+`IPSET_REDUCE_FACTOR` and `IPSET_REDUCE_ENTRIES` are used by `update-ipsets` to optimize `hash:net` ipsets when they are loaded into the kernel. These values are not used when generating the `.netset` files on disk. They are only used when ipsets are updated in kernel.
+
+The defaults are: `IPSET_REDUCE_FACTOR=20` and `IPSET_REDUCE_ENTRIES=65536`.
+
+Check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)** for more information and a demonstration of how this works.
