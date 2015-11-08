@@ -1,6 +1,7 @@
-Welcome to the blocklist-ipsets wiki!
+# Welcome!
 
-* There is a site for this repo: [http://iplists.firehol.org](http://iplists.firehol.org). In this site we analyze all IP Lists, to find their history, age of IPs included, retention policy, overlaps with other IP lists, etc.
+> There is a site for this repo: **[http://iplists.firehol.org](http://iplists.firehol.org)**.
+> In this site we analyze all IP Lists, to find their history, age of IPs included, retention policy, overlaps with other IP lists, etc.
 
-* To download IP lists, read [Downloading IP Lists](Downloading-IP-Lists).
+* To **download IP lists**, read **[Downloading IP Lists](Downloading-IP-Lists)**.
 
