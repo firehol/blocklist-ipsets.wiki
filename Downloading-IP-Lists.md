@@ -80,7 +80,7 @@ This option enables **most**, but not **all** the IP lists known by `update-ipse
 
 3. a few IP lists are updated using external programs - example all `sorbs_*` and `dronebl_*` lists. There is no point to enable these lists by default, since `update-ipsets` is not capable of downloading them.
 
-    I have developed a few scripts that can convert `dnsbl` zone files to IP lists, however this work is not yet standardized or finalized for inclusion in `update-ipsets`.
+    I have developed a few scripts that can convert `dnsbl` zone files (like the ones used by sorbs.net or dronebl.org) to IP lists, however this work is not yet standardized or finalized for inclusion in `update-ipsets`.
 
 ---
 
