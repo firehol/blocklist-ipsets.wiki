@@ -85,8 +85,6 @@ mkdir "$HOME/ipsets"
 cat >update-ipsets.conf <<EOF
 BASE_DIR="$HOME/ipsets/"
 RUN_PARENT_DIR="$HOME"
-WEB_DIR=
-LIB_DIR=
 EOF
 
 # Now you can run it like this:
