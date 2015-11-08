@@ -6,15 +6,14 @@ The site is a **single static web page**, but it needs some data. There is no da
 
 Here are the data needed:
 
- * the evolution data (size over time) for each ipset in CSV ([example](http://iplists.firehol.org/firehol_level1_history.csv))
- * the changesets data (changes over time) for each ipset in CSV ([example](http://iplists.firehol.org/firehol_level1_changesets.csv))
- * the country maps, for each ipset and each geolocation provider
- * the age of IPs currently listed (a histogram), for each ipset
- * the retention policy data (a histogram), for each ipset
- * the overlaps between all ipsets (a CSV file for each ipset)
- * a description of each ipset in JSON
- * a list of all available ipsets (a JSON file)
- * a sitemap in XML (for SEO)
+ * the evolution data (size over time) for each ipset, in CSV ([example](http://iplists.firehol.org/firehol_level1_history.csv))
+ * the changesets data (changes over time) for each ipset, in CSV ([example](http://iplists.firehol.org/firehol_level1_changesets.csv))
+ * the country maps, for each ipset and each geolocation provider, in JSON ([example](http://iplists.firehol.org/firehol_level1_geolite2_country.json))
+ * the age of IPs currently listed and the retention policy of past IPs (a double histogram), for each ipset, in JSON ([example](http://iplists.firehol.org/firehol_level1_retention.json))
+ * the overlaps between all ipsets for each ipset, in JSON ([example](http://iplists.firehol.org/firehol_level1_comparison.json))
+ * a description of each ipset, in JSON ([example](http://iplists.firehol.org/firehol_level1.json))
+ * a list of all available ipsets, in JSON ([example](http://iplists.firehol.org/all-ipsets.json))
+ * a SEO sitemap, in XML ([example](http://iplists.firehol.org/sitemap.xml))
 
 `update-ipsets` can provide all these!
 
