@@ -142,6 +142,8 @@ sudo update-ipsets -f /path/to/other/configuration/file
 * When run as `root`, the default is `/var/run`.
 * When run as any other user, the default is `~/.update-ipsets`.
 
+Different users can run `update-ipsets` at the same time, without problems. The locking prevents only the same user from running `update-ipsets` more than once (if there was no locking, the same file could be downloaded multiple times, processed more than once, or applied in kernel multiple times - the locking prevents all these).
+
 ### TMP_DIR
 
 `TMP_DIR` states the directory to save temporary files. A new directory named `update-ipsets-XXXXXXX` will be created in `TMP_DIR` during each run.
