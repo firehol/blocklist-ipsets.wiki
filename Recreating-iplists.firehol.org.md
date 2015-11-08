@@ -23,41 +23,42 @@ You have to configure two directories and copy two files from [iplists.firehol.o
 
 #### WEB_DIR
 
-    `WEB_DIR` is the directory where the web files will be saved.
-    It should be under the directory structure of your web server, so that they can be served.
+`WEB_DIR` is the directory where the web files will be saved.
+It should be under the directory structure of your web server, so that they can be served.
 
-    Edit the `update-ipsets` configuration file and set these according to your system:
+Edit the `update-ipsets` configuration file and set these according to your system:
 
-    ```sh
+
+```sh
 WEB_DIR="/var/www/localhost/htdocs/iplists"
 WEB_OWNER="apache:apache"
 WEB_URL="http://yourserver/iplists/?ipset="
 ```
 
-    The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
+The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
 
 #### LIB_DIR
 
-    `LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
+`LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
 
-    Edit the `update-ipsets` configuration file and set these to your needs:
+Edit the `update-ipsets` configuration file and set these to your needs:
     
-    ```sh
+```sh
 LIB_DIR="/var/lib/update-ipsets"
 ```
 
-    The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
+The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
 
 #### Copy a few files
 
-    Step into `WEB_DIR` and do these:
+Step into `WEB_DIR` and do these:
 
-    ```sh
-    # get the index.html page
-    curl -o index.html 'http://iplists.firehol.org/index.html'
+```sh
+# get the index.html page
+curl -o index.html 'http://iplists.firehol.org/index.html'
 
-    # get typeahead.css
-    curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
+# get typeahead.css
+curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 ```
 
 #### Run it!
