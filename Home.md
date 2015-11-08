@@ -1,3 +1,3 @@
 Welcome to the blocklist-ipsets wiki!
 
-Do download IP lists, you should read [Downloading IP Lists](Downloading-IP-Lists).
+To download IP lists, read [Downloading IP Lists](Downloading-IP-Lists).
