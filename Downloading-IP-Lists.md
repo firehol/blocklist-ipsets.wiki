@@ -36,7 +36,7 @@ sudo make CFLAGS="-O3" install
 # make sure it completes successfully.
 ```
 
-The above will also install [FireHOL](http://firehol.org), but you are not required to use it if you already use another firewall.
+The above installs the development version of [FireHOL](http://firehol.org) on your computer, which includes the latest `update-ipsets`.
 
 ---
 
@@ -62,11 +62,11 @@ Then, to download all the enabled lists, run:
 sudo update-ipsets
 ```
 
-You can put this command in a cron job, to run every 5-15 mins, to update the IP lists.
+You can run this command repeatedly. It will not harm. **`update-ipsets` is smart enough to download IP lists only when they are expected to be updated**.
 
-> `update-ipsets` is smart enough to download IP lists only when they are expected to be updated.
+For example, it knows that `dshield` is updated every 10 minutes, so it will not download it again unless there have been 10 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). It will attempt to download it again, only if 10 minutes have passed since the modification date/time of the **downloaded file**.
 
-For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification date/time of the last **downloaded file**. The download process is made so that the maintainer's file modification date/time is mirrored with the file contents.
+### Periodic Updates - The Cron Job
 
 This is how I run `update-ipsets` via cron:
 
@@ -77,18 +77,30 @@ This is how I run `update-ipsets` via cron:
 
 ```
 
-So, I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter (`update-ipsets` will download something only when it needs to). Avoid using 5, 10, 15, 20, etc because if many users use the same number, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20.
+I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter. Avoid using 5, 10, 15, 20, etc. If all of us choose, let's say 10, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20.
 
-`update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
+`update-ipsets` keeps its files in `/etc/firehol/ipsets`.
+In this directory you will have, for each IP list:
 
 - `NAME.source` - the file downloaded from the IP list maintainer
 - `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
+
+
+### Download all IP Lists
+
+To download all the IP lists known by `update-ipsets`, use this:
+
+```sh
+sudo update-ipsets --enable-all
+```
+
+Then, sit back and watch it download all IP lists (it will take some time). Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though they will need some time to finish the first time.
 
 ---
 
 # Updating the ipsets in kernel
 
-`update-ipsets` will do this by itself.
+`update-ipsets` will do this by itself, automatically!
 
 If it finds an ipset named with the name of an IP list, it will update it automatically when the IP List is updated.
 
