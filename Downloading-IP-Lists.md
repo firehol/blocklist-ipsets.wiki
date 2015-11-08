@@ -6,7 +6,7 @@ You need to have [FireHOL](http://firehol.org)'s `update-ipsets` installed for d
 
 `update-ipsets` can be run as `root` or as any normal user.
 
-To run it as `root` either `sudo su` before you start, or prefix `sudo` all commands given below.
+To run it as `root` either `sudo su` before you start, or prefix with `sudo` all commands given below.
 
 Let's enable an IP list, the `dshield` list:
 
