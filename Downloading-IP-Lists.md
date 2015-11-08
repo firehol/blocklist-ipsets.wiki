@@ -5,7 +5,9 @@
 >
 > **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
 
-We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their sources.
+We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their maintainers.
+
+The procedure is very simple. In 5 minutes it will run on your linux box.
 
 # Install update-ipsets
 
