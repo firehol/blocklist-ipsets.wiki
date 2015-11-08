@@ -75,8 +75,12 @@ Then, sit back and watch it download all IP lists (it will take some time).
 This option enables **most**, but not **all** the IP lists known by `update-ipsets`.
 
 1. a few IP lists are exact duplicates of others - example `php_bad`.
+
 2. a few IP lists are converted to IPs from hostnames - example all `hphosts_*` lists. These can be converted to IPs by `update-ipsets` directly, however converting them needs some time, so we decided to exclude them from the `--enable-all` option. You can enable them manually, and `update-ipsets` will convert them to IPs by itself.
+
 3. a few IP lists are updated using external programs - example all `sorbs_*` and `dronebl_*` lists. There is no point to enable these lists by default, since `update-ipsets` is not capable of downloading them.
+
+    I have developed a few scripts that can convert `dnsbl` zone files to IP lists, however this work is not yet standardized or finalized for inclusion in `update-ipsets`.
 
 ---
 
