@@ -94,7 +94,9 @@ To download all the IP lists known by `update-ipsets`, use this:
 sudo update-ipsets --enable-all
 ```
 
-Then, sit back and watch it download all IP lists (it will take some time). Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though they will need some time to finish the first time.
+Then, sit back and watch it download all IP lists (it will take some time).
+
+Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though they will need some time to finish.
 
 ---
 
