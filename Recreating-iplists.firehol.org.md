@@ -1,0 +1,70 @@
+`update-ipsets` maintains the site [iplists.firehol.org](http://iplists.firehol.org) by itself!
+
+Here is how it works:
+
+The site needs some data:
+
+ * the evolution data (size over time) for each ipset
+ * the changesets data (changes over time) for each ipset
+ * the country maps, for each ipsets and each geolocation provider
+ * the age of IPs currently listed (a histogram), for each ipset
+ * the retention policy data (a histogram), for each ipset
+ * the overlaps between all ipsets (a CSV file for each ipset)
+ * a description of each ipset in JSON
+ * a list available ipsets (a JSON file)
+
+`update-ipsets` can provide all these!
+
+# How to enable it?
+
+You have to configure two directories and copy a few files from [iplists.firehol.org](http://iplists.firehol.org).
+
+1. WEB_DIR
+
+    `WEB_DIR` is the directory where the web files will be saved.
+    It should be under the directory structure of your web server, so that they can be served.
+
+    Edit the `update-ipsets` configuration file and set these according to your system:
+
+    ```sh
+WEB_DIR="/var/www/localhost/htdocs/iplists"
+WEB_OWNER="apache:apache"
+WEB_URL="http://yourserver/iplists/?ipset="
+```
+
+    The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
+
+2. LIB_DIR
+
+    `LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
+
+    Edit the `update-ipsets` configuration file and set these to your needs:
+    
+    ```sh
+LIB_DIR="/var/lib/update-ipsets"
+```
+
+    The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
+
+3. Copy a few files
+
+    Step into `WEB_DIR` and do these:
+
+    ```sh
+    # get the index.html page
+    curl -o index.html 'http://iplists.firehol.org/index.html'
+
+    # get typeahead.css
+    curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
+```
+
+The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
+
+We do this with the `-r` option:
+
+```sh
+update-ipsets -r
+```
+
+That's all! Now go to your web server and check it. You have the site too!
+
