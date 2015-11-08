@@ -214,7 +214,7 @@ So, while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS`, `update-ip
 
 `PARALLEL_DNS_QUERIES` gives the number of threads `update-ipsets` will spawn for resolving hostnames found in downloaded IP lists. The default is `10`.
 
-(keep in mind this is a feature of `iprange`, but the parameter is used by `update-ipsets` to configure `iprange` properly).
+(this is a feature of `iprange`, but the parameter is used by `update-ipsets` to configure `iprange` properly).
 
 Keep in mind that increasing this too much may hit a quota on the name server, while lowering it too much may delay the whole process.
 
