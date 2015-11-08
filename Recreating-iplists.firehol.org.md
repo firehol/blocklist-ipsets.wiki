@@ -76,3 +76,22 @@ That's all! Now go to your web server and check it.
 **You have the site too!**
 
 You can keep your `update-ipsets` command running as before (e.g. in cron). You will notice that `update-ipsets` now makes a few more passes on the downloaded ipsets to calculate all the data needed for the site.
+
+#### Publish it!
+
+If you need to publish in github-pages, `update-ipsets` can help in this area too!
+
+Step into `WEB_DIR` and do:
+
+```sh
+git init
+```
+
+Configure your git to automatically (without password) push to the place you need to (google it, this is done by having ssh keys on your github account and switching the git url to use ssh) and then edit your `update-ipsets` configuration and add this:
+
+```sh
+PUSH_TO_GIT=1
+```
+
+Now, `update-ipsets` will update the site, commit the updated files to git, and push it to github automatically.
+
