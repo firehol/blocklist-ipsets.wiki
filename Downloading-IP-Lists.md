@@ -163,7 +163,7 @@ sudo update-ipsets -f /path/to/other/configuration/file
 Lets take an example: IP list X has a refresh frequency of 20 minutes. The web server of the maintainer is down, so we cannot download it. We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=10`. This is what will happen:
 
 failed try|next try in minutes
----|---
+:---:|:---:
 1|10 (20 /2)
 2|10 (20 /2)
 3|10 (20 /2)
