@@ -92,5 +92,13 @@ Configure your git to automatically (without password) push to the place you nee
 PUSH_TO_GIT=1
 ```
 
-Now, `update-ipsets` will update the site, commit the updated files to git, and push it to github automatically.
+Now, `update-ipsets` will:
 
+* download the ipsets from their maintainers
+* convert them / process them
+* update the ipsets that are active in your kernel
+* calculate all the data for the site
+* commit the updated web files to git
+* and push the git repo for you, to publish the site
+
+This is how I run the site too!
