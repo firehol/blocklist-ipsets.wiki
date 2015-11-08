@@ -72,6 +72,12 @@ sudo update-ipsets
 
 The default is `PARALLEL_DNS_QUERIES=10`.
 
+You can also put options in its configuration file. The default configuration is `/etc/firehol/update-ipsets.conf`. In our example, the configuration file should contain:
+
+```txt
+PARALLEL_DNS_QUERIES=50
+```
+
 ---
 
 # Updating the ipsets in kernel
