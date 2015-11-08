@@ -6,8 +6,8 @@ The site is a **single static web page**, but it needs some data. There is no da
 
 Here are the data needed:
 
- * the evolution data (size over time) for each ipset ([example](http://iplists.firehol.org/firehol_level1_history.csv))
- * the changesets data (changes over time) for each ipset
+ * the evolution data (size over time) for each ipset in CSV ([example](http://iplists.firehol.org/firehol_level1_history.csv))
+ * the changesets data (changes over time) for each ipset in CSV ([example](http://iplists.firehol.org/firehol_level1_changesets.csv))
  * the country maps, for each ipset and each geolocation provider
  * the age of IPs currently listed (a histogram), for each ipset
  * the retention policy data (a histogram), for each ipset
