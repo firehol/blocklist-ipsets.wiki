@@ -21,7 +21,11 @@ Read the page **[Downloading IP Lists](Downloading-IP-Lists)** to find out how.
 `update-ipsets` has many features, including:
 
 * downloads all IP lists directly from their sources
+
 * unzips, extracts and processes the downloaded files, and produces a single common format for all of them
+
 * **super easy**, you just say "I want this and that", `update-ipsets` does the rest
-* if you use an **iptables** firewall that uses **ipsets**, it can update these ipsets directly to your computer's kernel, without restarting your firewall
-* it can be monitored over the web, using a site exactly the same with **[http://iplists.firehol.org](http://iplists.firehol.org)**. Actually, this site is the monitor of my personal `update-ipsets` installation. You just need a web server capable of servicing static content. No databases or application servers are required.
+
+* if you use an **iptables** firewall that uses **ipsets**, it can update these ipsets directly to your computer's kernel, without restarting your firewall. Actually it can optimize ipsets to allow your firewall have the best possible performance.
+
+* it can be **monitored over the web**, using a site exactly the same with **[http://iplists.firehol.org](http://iplists.firehol.org)**. Actually, this site is the monitor of my personal `update-ipsets` installation. You just need a web server capable of servicing static content. No databases or application servers are required.
