@@ -46,7 +46,7 @@ Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
 
 ---
 
-# Installing update-ipsets, to be run as non-root
+# Install update-ipsets, to be run as non-root
 
 If you don't want to install [FireHOL](http://firehol.org), here is a process:
 
