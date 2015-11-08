@@ -112,6 +112,8 @@ Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `upd
 
 Since `update-ipsets` uses `iprange`, it also optimizes `hash:net` ipsets for optimal kernel performance. For more information about this optimization check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)**.
 
+You can disable the automatic kernel updating of the downloaded ipsets by setting the [IPSETS_APPLY](#ipsets_apply) option.
+
 ---
 
 # update-ipsets configuration
