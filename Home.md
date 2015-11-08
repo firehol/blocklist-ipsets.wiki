@@ -22,7 +22,7 @@ Read the page **[Downloading IP Lists](Downloading-IP-Lists)** to find out how.
 
 * downloads all IP lists directly from their sources
 
-* unzips, extracts and processes the downloaded files, and produces a single common format for all of them
+* unzips, extracts and processes the downloaded files, and produces a common format for all of them
 
 * **super easy**, you just say "I want this and that", `update-ipsets` does the rest
 
