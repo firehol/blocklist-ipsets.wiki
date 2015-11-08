@@ -1,4 +1,8 @@
-We suggest to use [FireHOL](http://firehol.org)'s `update-ipsets` for downloading IP Lists directly from their maintainers.
+`update-ipsets` is part of **[FireHOL](http://firehol.org)**.
+
+You can use `update-ipsets` without [FireHOL](http://firehol.org). `update-ipsets` will does not depend on it. You have to install it to your computer though.
+
+---
 
 # Install update-ipsets, to be run as root
 
