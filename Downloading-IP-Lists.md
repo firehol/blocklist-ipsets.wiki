@@ -88,8 +88,8 @@ So, I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter 
 
 `update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
 
-- `dshield.source` - the file downloaded from the IP list maintainer
-- `dshield.netset` (or `.ipset` depending on the IP list type) - the final processed and normalized file
+- `NAME.source` - the file downloaded from the IP list maintainer
+- `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
 
 ---
 
