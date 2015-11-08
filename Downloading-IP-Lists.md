@@ -101,20 +101,23 @@ If it finds an ipset named with the name of an IP list, it will update it automa
 
 `update-ipsets` goes through the following procedure for each IP list:
 
-1. [x] download the IP list from the maintainer - 
-   (the downloaded file is saved in `/etc/firehol/ipsets` as `NAME.source` - it has the modification date/time of the same file at the maintainer's site)
+   1. **download** the IP list from the maintainer
 
-2. [x] process it to extract / normalize its content - 
-   (the result is saved in `/etc/firehol/ipsets` as `NAME.ipset` or `NAME.netset` depending on its contents)
+    the downloaded file is saved in `/etc/firehol/ipsets` as `NAME.source` - it has the modification date/time of the same file at the maintainer's site
 
-3. [x] if an ipset with the same NAME already exists in kernel, then do all the following:
+   2. **process** it to extract / normalize its content
 
-4. [x] create a **temporary ipset** in kernel
+    the result is saved in `/etc/firehol/ipsets` as `NAME.ipset` or `NAME.netset` depending on its contents
 
-5. [x] load the contents of NAME.ipset or NAME.netset to the **temporary ipset**
+   3. if an ipset with the same NAME already exists in kernel, then do all the following:
 
-6. [x] swap the temporary and the production ipsets in kernel - 
-   this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
+   4. create a **temporary ipset** in kernel
+
+   5. **load** the contents of NAME.ipset or NAME.netset to the **temporary ipset**
+
+   6. **swap** the temporary and the production ipsets in kernel
+
+    this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
 
 If at any step there is a failure, the operation is aborted (all temporary resources used are released) and a message is sent to syslog.
 
