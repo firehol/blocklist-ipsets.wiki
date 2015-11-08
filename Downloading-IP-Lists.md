@@ -75,6 +75,17 @@ You can put this command in a cron job, to run every 5-15 mins, to update the IP
 
 For example, it knows that `dshield` is updated every 15 minutes, so it will not download it again unless there have been 15 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). So it will attempt to download it again, only if 15 minutes have passed since the modification date/time of the last **downloaded file**. The download process is made so that the maintainer's file modification date/time is mirrored with the file contents.
 
+This is how I run `update-ipsets` via cron:
+
+```sh
+# sudo crontab -e   or   sudo nano /etc/crontab
+
+*/9 * * * * root update-ipsets >/dev/null 2>&1
+
+```
+
+So, I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter (`update-ipsets` will download something only when it needs to). Avoid using 5, 10, 15, 20, etc because if many users use the same number, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20.
+
 `update-ipsets` keeps its files in `/etc/firehol/ipsets`. There you will have:
 
 - `dshield.source` - the file downloaded from the IP list maintainer
