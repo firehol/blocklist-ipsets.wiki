@@ -43,7 +43,7 @@ In this directory you will have, for each IP list:
 - `NAME.source` - the file downloaded from the IP list maintainer
 - `NAME.ipset` (or `.netset` depending on the IP list type) - the final processed and normalized file
 
-You can set [[BASE_DIR|BASE_DIR]] to change the path where files are saved.
+You can set [BASE_DIR](#BASE_DIR) to change the path where files are saved.
 
 ---
 
