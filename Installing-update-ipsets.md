@@ -36,6 +36,14 @@ sudo make CFLAGS="-O3" install
 
 The above installs the development version of [FireHOL](http://firehol.org) on your computer, which includes the latest `update-ipsets`.
 
+To run it, use something like this:
+
+```sh
+sudo update-ipsets enable dshield
+```
+
+Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
+
 ---
 
 # Installing update-ipsets, to be run as non-root
@@ -76,7 +84,7 @@ EOF
 # Now you can run it like this:
 ./update-ipsets.in -f update-ipsets.conf enable dshield
 
-# To update the enabled IP lists:
+# To download the enabled IP lists:
 ./update-ipsets.in -f update-ipsets.conf
 
 ```
