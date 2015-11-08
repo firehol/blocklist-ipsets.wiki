@@ -50,6 +50,8 @@ To run it, use something like this:
 sudo update-ipsets enable dshield
 ```
 
+Keep in mind `update-ipsets` supports running as either `root` or any normal user.
+
 Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
 
 ---
