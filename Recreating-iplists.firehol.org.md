@@ -66,7 +66,7 @@ curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 
 #### Run it!
 
-The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to force it to rebuild the web files.
+The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
 
 We do this with the `-r` option. The `--enable-all` option is needed so that `update-ipsets` will download all the ip lists needed for geolocation, the firehol_level1 ipset which is used for the home page, etc.
 
