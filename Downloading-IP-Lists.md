@@ -4,7 +4,7 @@ You need to have [FireHOL](http://firehol.org)'s `update-ipsets` installed for d
 
 # Using update-ipsets
 
-Once [FireHOL](http://firehol.org) is installed you can run `update-ipsets` to download all the IP lists you need.
+Once the latest development version of [FireHOL](http://firehol.org) is installed on your computer, you can run `update-ipsets` to download all the IP lists you need.
 
 For example to download `dshield` you should run:
 
