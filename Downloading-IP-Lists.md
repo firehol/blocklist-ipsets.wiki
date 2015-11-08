@@ -113,3 +113,72 @@ The whole operation has been designed so that there will be no disruption at all
 Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution. The only condition is to have the same NAME and of course ipset type.
 
 Since `update-ipsets` uses `iprange`, it also optimizes `hash:net` ipsets for optimal kernel performance. For more information about this optimization check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)**.
+
+---
+
+# update-ipsets configuration
+
+The default configuration file is `/etc/firehol/update-ipsets.conf`.
+
+You can override this path using the option `-f`, like this:
+
+```sh
+sudo update-ipsets -f /path/to/other/configuration/file
+```
+
+`update-ipsets` supports these options:
+
+### BASE_DIR
+
+`BASE_DIR` states the directory ipset files should be stored. The default is `/etc/firehol/ipsets`.
+
+### RUN_PARENT_DIR
+
+`RUN_PARENT_DIR` states the directory to save the lock file. The lock file prevents running multiple `update-ipsets` concurrently. The default is `/var/run`.
+
+### TMP_DIR
+
+`TMP_DIR` states the directory to save temporary files. A new directory named `update-ipsets-XXXXXXX` will be created in `TMP_DIR` during each run. The default is `/tmp`.
+
+### HISTORY_DIR
+
+`HISTORY_DIR` is used for storing the aggregation log for IP lists that need one. The default is `/etc/firehol/ipsets/history`.
+
+### ERRORS_DIR
+
+`ERRORS_DIR` is used for storing downloaded IP list files that failed to be processed. The default is `/etc/firehol/ipsets/errors`. If you set it to empty, this feature will be disabled.
+
+### MAX_CONNECT_TIME
+
+`MAX_CONNECT_TIME` gives the time in seconds to connect to maintainer's site. The default is `10`.
+
+### MAX_DOWNLOAD_TIME
+
+`MAX_DOWNLOAD_TIME` gives the time in seconds to wait for a download to complete. The default is `300` (5 minutes).
+
+### IGNORE_REPEATING_DOWNLOAD_ERRORS
+
+`IGNORE_REPEATING_DOWNLOAD_ERRORS` is the number consecutive download errors to be ignored and favoured. After these many consecutive download errors, the refresh frequency of the IP list will be incremented.
+
+Lets take an example: IP list X has a refresh frequency of 20 minutes. The web server of the maintainer is down, so we cannot download it. We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=10`. This is what will happen:
+
+failed try|next try in minutes
+---|---
+1|10 (20 /2)
+2|10 (20 /2)
+3|10 (20 /2)
+4|10 (20 /2)
+5|10 (20 /2)
+6|10 (20 /2)
+7|10 (20 /2)
+8|10 (20 /2)
+9|10 (20 /2)
+10|10 (20 /2)
+11|40 (20 * 2)
+12|60 (20 * 3)
+13|80 (20 * 4)
+14|100 (20 * 5)
+15|120 (20 * 6)
+16|140 (20 * 7)
+
+
