@@ -126,7 +126,7 @@ You can override this path using the option `-f`, like this:
 sudo update-ipsets -f /path/to/other/configuration/file
 ```
 
-`update-ipsets` supports these options:
+`update-ipsets` supports these configuration file options:
 
 ### BASE_DIR
 
