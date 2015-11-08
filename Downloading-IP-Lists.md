@@ -111,13 +111,13 @@ If it finds an ipset named with the name of an IP list, it will update it automa
 
    3. if an ipset with the same NAME already exists in kernel, then do all the following:
 
-   4. create a **temporary ipset** in kernel
+       1. create a **temporary ipset** in kernel
 
-   5. **load** the contents of NAME.ipset or NAME.netset to the **temporary ipset**
+       2. **load** the contents of NAME.ipset or NAME.netset to the **temporary ipset**
 
-   6. **swap** the temporary and the production ipsets in kernel
+       3. **swap** the temporary and the production ipsets in kernel
 
-    this is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
+        this **swap** is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
 
 If at any step there is a failure, the operation is aborted (all temporary resources used are released) and a message is sent to syslog.
 
