@@ -1,5 +1,7 @@
 `update-ipsets` maintains the site [iplists.firehol.org](http://iplists.firehol.org) by itself!
 
+With `update-ipsets`, you can have the same site, with your IP lists, running on your web server!
+
 The site needs some data:
 
  * the evolution data (size over time) for each ipset
