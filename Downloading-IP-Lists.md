@@ -61,7 +61,16 @@ sudo update-ipsets --enable-all
 
 Then, sit back and watch it download all IP lists (it will take some time).
 
-Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though they will need some time to finish.
+Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though it will need some time to finish.
+
+You can set the number of parallel DNS queries using this:
+
+```sh
+export PARALLEL_DNS_QUERIES=50
+sudo update-ipsets
+```
+
+The default is `PARALLEL_DNS_QUERIES=10`.
 
 ---
 
