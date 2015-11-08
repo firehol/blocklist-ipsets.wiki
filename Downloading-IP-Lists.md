@@ -137,14 +137,14 @@ update-ipsets -f /path/to/other/configuration/file
 
 `update-ipsets` supports these configuration file options:
 
-### BASE_DIR
+#### BASE_DIR
 
 `BASE_DIR` states the directory ipset files should be stored.
 
 * When run as `root`, the default is `/etc/firehol/ipsets`.
 * When run as any other user, the default is `~/ipsets`.
 
-### RUN_PARENT_DIR
+#### RUN_PARENT_DIR
 
 `RUN_PARENT_DIR` states the directory to save the lock file. The lock file prevents running multiple `update-ipsets` concurrently.
 
@@ -153,20 +153,20 @@ update-ipsets -f /path/to/other/configuration/file
 
 Different users can run `update-ipsets` at the same time, without problems. The locking prevents only the same user from running `update-ipsets` more than once (if there was no locking, the same file could be downloaded multiple times, processed more than once, or applied in kernel multiple times - the locking prevents all these).
 
-### TMP_DIR
+#### TMP_DIR
 
 `TMP_DIR` states the directory to save temporary files. A new directory named `update-ipsets-XXXXXXX` will be created in `TMP_DIR` during each run.
 
 The default is `/tmp`.
 
-### HISTORY_DIR
+#### HISTORY_DIR
 
 `HISTORY_DIR` is used for storing the aggregation log for IP lists that need one.
 
 * When run as `root`, the default is `/etc/firehol/ipsets/history`.
 * When run as any other user, the default is `~/ipsets/history`.
 
-### ERRORS_DIR
+#### ERRORS_DIR
 
 `ERRORS_DIR` is used for storing downloaded IP list files that failed to be processed.
 
@@ -175,15 +175,15 @@ The default is `/tmp`.
 
 If you set it to empty, this feature will be disabled.
 
-### MAX_CONNECT_TIME
+#### MAX_CONNECT_TIME
 
 `MAX_CONNECT_TIME` gives the time in seconds to connect to maintainer's site. The default is `10`.
 
-### MAX_DOWNLOAD_TIME
+#### MAX_DOWNLOAD_TIME
 
 `MAX_DOWNLOAD_TIME` gives the time in seconds to wait for a download to complete. The default is `300` (5 minutes).
 
-### IGNORE_REPEATING_DOWNLOAD_ERRORS
+#### IGNORE_REPEATING_DOWNLOAD_ERRORS
 
 `IGNORE_REPEATING_DOWNLOAD_ERRORS` is the number consecutive download errors to be ignored and favoured. After these many consecutive download errors, the refresh frequency of the IP list will be incremented.
 
@@ -210,7 +210,7 @@ failed try|next try in minutes
 
 So, while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS`, `update-ipsets` favours the ipset, hopping the maintainer will fix the problem soon. If the fail count goes above `IGNORE_REPEATING_DOWNLOAD_ERRORS` then `update-ipsets` delays the update every time more, to avoid stalling the whole process due to poorly maintained download sites.
 
-### PARALLEL_DNS_QUERIES
+#### PARALLEL_DNS_QUERIES
 
 `PARALLEL_DNS_QUERIES` gives the number of threads `update-ipsets` will spawn for resolving hostnames found in downloaded IP lists. The default is `10`.
 
@@ -219,7 +219,7 @@ So, while the fail count is below `IGNORE_REPEATING_DOWNLOAD_ERRORS`, `update-ip
 Keep in mind that increasing this too much may hit a quota on the name server, while lowering it too much may delay the whole process.
 
 
-### IPSET_REDUCE_FACTOR and IPSET_REDUCE_ENTRIES
+#### IPSET_REDUCE_FACTOR and IPSET_REDUCE_ENTRIES
 
 `IPSET_REDUCE_FACTOR` and `IPSET_REDUCE_ENTRIES` are used by `update-ipsets` to optimize `hash:net` ipsets when they are loaded into the kernel. These values are not used when generating the `.netset` files on disk. They are only used when ipsets are updated in kernel.
 
@@ -227,7 +227,7 @@ The defaults are: `IPSET_REDUCE_FACTOR=20` and `IPSET_REDUCE_ENTRIES=65536`.
 
 Check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)** for more information and a demonstration of how this works.
 
-### IPSETS_APPLY
+#### IPSETS_APPLY
 
 `IPSETS_APPLY` enables or disables the automatic ipsets update in the kernel.
 
