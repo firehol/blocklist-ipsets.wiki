@@ -8,7 +8,7 @@ Here are the data needed:
 
  * the evolution data (size over time) for each ipset
  * the changesets data (changes over time) for each ipset
- * the country maps, for each ipsets and each geolocation provider
+ * the country maps, for each ipset and each geolocation provider
  * the age of IPs currently listed (a histogram), for each ipset
  * the retention policy data (a histogram), for each ipset
  * the overlaps between all ipsets (a CSV file for each ipset)
