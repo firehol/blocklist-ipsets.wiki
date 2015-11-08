@@ -47,7 +47,7 @@ The above installs the development version of [FireHOL](http://firehol.org) on y
 To run it, use something like this:
 
 ```sh
-sudo update-ipsets enable dshield
+update-ipsets enable dshield
 ```
 
 Keep in mind `update-ipsets` supports running as either `root` or any normal user.
