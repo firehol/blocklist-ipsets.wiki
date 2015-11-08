@@ -78,20 +78,9 @@ make -o iprange -O3 -pthread iprange.c
 sudo cp iprange /usr/bin/
 
 # In the same directory there is a file called update-ipsets.in
-# You need to change its configuration though:
+# this is the file you need to execute, like this:
 
-mkdir "$HOME/ipsets"
-
-cat >update-ipsets.conf <<EOF
-BASE_DIR="$HOME/ipsets/"
-RUN_PARENT_DIR="$HOME"
-EOF
-
-# Now you can run it like this:
-./update-ipsets.in -f update-ipsets.conf enable dshield
-
-# To download the enabled IP lists:
-./update-ipsets.in -f update-ipsets.conf
+./update-ipsets.in
 
 ```
 
