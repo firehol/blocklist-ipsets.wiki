@@ -65,13 +65,14 @@ curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 
 The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to force it to rebuild the web files.
 
-We do this with the `-r` option:
+We do this with the `-r` option. The `--enable-all` option is needed so that `update-ipsets` will download all the ip lists needed for geolocation, the firehol_level1 ipset which is used for the home page, etc.
 
 ```sh
-update-ipsets -r
+update-ipsets -r --enable-all
 ```
 
 That's all! Now go to your web server and check it.
 
 **You have the site too!**
 
+You can keep your `update-ipsets` command running as before (e.g. in cron). You will notice that `update-ipsets` now makes a few more passes on the downloaded ipsets to calculate all the data needed for the site.
