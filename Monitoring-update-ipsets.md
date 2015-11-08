@@ -102,11 +102,11 @@ Now, `update-ipsets` will:
 * commit the updated web files to git
 * and push the git repo for you, to publish the site
 
-This is how I run the site too!
+This is how I run the site too.
 
 ---
 
 #### Goodies...
 
-The site you will host, will share the discussions with [iplists.firehol.org](http://iplists.firehol.org), so everyone installing `update-ipsets` is connected to each other via the site comments engine!
+The site you will host, will share the discussions with [iplists.firehol.org](http://iplists.firehol.org), so everyone installing `update-ipsets` is connected to each other via the site comments engine.
 
