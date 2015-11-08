@@ -16,11 +16,8 @@ The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`
 This is a quick guide to install it:
 
 ```sh
-# become root
-sudo su
-
-# cd to /opt (or any other directory you like):
-cd /opt
+# cd somewhere
+cd /tmp
 
 # download FireHOL source from github
 git clone https://github.com/firehol/firehol.git firehol.git
@@ -29,19 +26,19 @@ git clone https://github.com/firehol/firehol.git firehol.git
 cd firehol.git
 
 # configure it:
-./autogen.sh
+sudo ./autogen.sh
 
 # make sure autogen.sh completes successfully
 
 # then run:
-./configure --prefix=/usr --disable-man --disable-doc
+sudo ./configure --prefix=/usr --disable-man --disable-doc
 
 # make sure configure completes successfully
 # (of course you can omit --disable-man and --disable-doc
 # though, man and doc generation have a few more package dependencies)
 
 # install it
-make CFLAGS="-O3" install
+sudo make CFLAGS="-O3" install
 
 # make sure it completes successfully.
 ```
@@ -57,19 +54,19 @@ Once [FireHOL](http://firehol.org) is installed you can run `update-ipsets` to d
 For example to download `dshield` you should run:
 
 ```sh
-update-ipsets enable dshield
+sudo update-ipsets enable dshield
 ```
 
 You can enable multiple IP lists at once:
 
 ```sh
-update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
+sudo update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
 ```
 
 Then, to download all the enabled lists, run:
 
 ```
-update-ipsets
+sudo update-ipsets
 ```
 
 You can put this command in a cron job, to run every 5-15 mins, to update the IP lists.
