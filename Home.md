@@ -24,4 +24,4 @@ Read the page **[Downloading IP Lists](Downloading-IP-Lists)** to find out how.
 * unzips, extracts and processes the downloaded files, as given by the IP lists maintainers, and produces a single common format for all of them
 * super easy, you just say "I want this and that", `update-ipsets` does the rest
 * if you use an **iptables** firewall that uses **ipsets**, it can update these ipsets directly to your computer's kernel, without restarting your firewall
-* it can be monitored, using a site exactly the same to **[http://iplists.firehol.org](http://iplists.firehol.org)**. Actually, this site is the monitor of my personal `update-ipsets` installation.
+* it can be monitored over the web, using a look exactly the same to **[http://iplists.firehol.org](http://iplists.firehol.org)**. Actually, this site is the monitor of my personal `update-ipsets` installation
