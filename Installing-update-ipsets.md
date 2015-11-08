@@ -8,7 +8,7 @@ The following procedure installs [FireHOL](http://firehol.org) to your computer.
 
 ---
 
-# Install update-ipsets, to be run as root
+# Install update-ipsets (install all of FireHOL)
 
 The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`.
 
@@ -54,7 +54,7 @@ Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
 
 ---
 
-# Install update-ipsets, to be run as non-root
+# Install update-ipsets (without FireHOL)
 
 If you don't want to install the development version of [FireHOL](http://firehol.org), you can follow this procedure:
 
@@ -68,22 +68,20 @@ git clone https://github.com/firehol/firehol.git firehol.git
 # cd to it
 cd firehol.git
 
-# you cannot configure and build it - it will most probably fail
+# don't configure or build it
 
 # use this:
 cd sbin
 make -o iprange -O3 -pthread iprange.c
 
-# you will have to install iprange
+# you will have to install iprange to your system
 sudo cp iprange /usr/bin/
 
 # In the same directory there is a file called update-ipsets.in
-# this is the file you need to execute, like this:
+# install this file too:
 
-./update-ipsets.in
+sudo cp update-ipsets.in /usr/bin/update-ipsets
 
 ```
 
-Using the above procedure, the downloaded ipsets will be saved in `$HOME/ipsets`.
-
-When `update-ipsets` is not run as root, it will not even attempt to change the ipsets in kernel.
+You have now installed `iprange` and `update-ipsets` without FireHOL.
