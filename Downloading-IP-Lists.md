@@ -74,24 +74,7 @@ Then, sit back and watch it download all IP lists (it will take some time).
 
 Keep in mind that a few lists (like `hphosts_*`) publish hostnames, not IPs. These lists are converted to IPs using your name server. `update-ipsets` is optimized to do parallel DNS queries to minimize the time needed for this conversion, still though it will need some time to finish.
 
-You can set the number of parallel DNS queries using this:
-
-```sh
-export PARALLEL_DNS_QUERIES=50
-update-ipsets
-```
-
-The default is `PARALLEL_DNS_QUERIES=10`.
-
-You can also put options in its configuration file.
-
-The default configuration for `root` is `/etc/firehol/update-ipsets.conf`, for all other users is `~/.update-ipsets/update-ipsets.conf`.
-
-In our example, the configuration file should contain:
-
-```txt
-PARALLEL_DNS_QUERIES=50
-```
+You can set the number of parallel DNS queries using the [PARALLEL_DNS_QUERIES](#parallel_dns_queries) option.
 
 ---
 
