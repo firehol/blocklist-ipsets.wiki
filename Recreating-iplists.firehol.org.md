@@ -18,7 +18,7 @@ The site needs some data:
 
 # How to enable it?
 
-You have to configure two directories and copy two files from [iplists.firehol.org](http://iplists.firehol.org).
+You have to configure two directories and download two files from [iplists.firehol.org](http://iplists.firehol.org).
 
 #### WEB_DIR
 
@@ -48,7 +48,7 @@ LIB_DIR="/var/lib/update-ipsets"
 
 The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
 
-#### Copy a few files
+#### Download a few files
 
 Step into `WEB_DIR` and do these:
 
