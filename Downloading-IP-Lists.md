@@ -72,7 +72,7 @@ update-ipsets --enable-all
 
 Then, sit back and watch it download all IP lists (it will take some time).
 
-This option enables **most**, but not **all** the IP lists known by `update-ipsets`.
+This option enables **most**, but not **all** the IP lists known by `update-ipsets`:
 
 1. a few IP lists are exact duplicates of others - example `php_bad`.
 
