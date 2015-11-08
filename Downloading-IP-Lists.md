@@ -4,11 +4,9 @@ You need to have [FireHOL](http://firehol.org)'s `update-ipsets` installed for d
 
 # Using update-ipsets
 
-Run `update-ipsets` to download all the IP lists you need.
+`update-ipsets` can be run as `root` or as any normal user.
 
-`update-ipsets` can be run either as `root` or as any normal user. Check the configuration discussion below for the differences between the two.
-
-To run it as `root` either `sudo su` before, or prefix `sudo` all commands shown.
+To run it as `root` either `sudo su` before you start, or prefix `sudo` all commands given below.
 
 Let's enable an IP list, the `dshield` list:
 
@@ -22,7 +20,7 @@ We can enable multiple IP lists at once:
 update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
 ```
 
-Let's now download all the enabled lists:
+Let's download all the enabled lists:
 
 ```
 update-ipsets
