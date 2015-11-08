@@ -6,25 +6,29 @@ You need to have [FireHOL](http://firehol.org)'s `update-ipsets` installed for d
 
 Once the latest development version of [FireHOL](http://firehol.org) is installed on your computer, you can run `update-ipsets` to download all the IP lists you need.
 
-For example to download `dshield` you should run:
+`update-ipsets` can be run either as `root` or as any normal user. Check the configuration discussion below for the differences between the two.
+
+We will give examples for running it as `root`. If you omit `sudo` from all these commands, `update-ipsets` will run as the user running it.
+
+Let's enable an IP list, the `dshield` list:
 
 ```sh
 sudo update-ipsets enable dshield
 ```
 
-You can enable multiple IP lists at once:
+We can enable multiple IP lists at once:
 
 ```sh
 sudo update-ipsets enable dshield blocklist_de spamhaus_drop spamhaus_edrop
 ```
 
-Then, to download all the enabled lists, run:
+Let's now download all the enabled lists:
 
 ```
 sudo update-ipsets
 ```
 
-You can run this command repeatedly. It will not harm. **`update-ipsets` is smart enough to download IP lists only when they are expected to be updated**.
+We can run this command repeatedly. It will not harm. **`update-ipsets` is smart enough to download IP lists only when they are expected to be updated**.
 
 For example, it knows that `dshield` is updated every 10 minutes, so it will not download it again unless there have been 10 minutes since the date/time of the last download (it does not care **when** you downloaded it, but what date/time the **downloaded file** had when downloaded). It will attempt to download it again, only if 10 minutes have passed since the modification date/time of the **downloaded file**.
 
@@ -41,9 +45,10 @@ This is how I run `update-ipsets` via cron:
 
 ```
 
-I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter. Avoid using 5, 10, 15, 20, etc. If all of us choose, let's say 10, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20.
+I run it every 9 minutes. You can choose 8, 11, 12, etc, it does not matter. Avoid using 5, 10, 15, 20, etc. If all of us choose, let's say 10, the maintainers' sites will get all the requests concurrently. I suggest to pick a random number between 5 and 20 avoiding 5, 10, 15 and 20.
 
-`update-ipsets` keeps its files in `/etc/firehol/ipsets`.
+when run as `root`, `update-ipsets` keeps its files in `/etc/firehol/ipsets`. Otherwise they will be in `~/ipsets`.
+
 In this directory you will have, for each IP list:
 
 - `NAME.source` - the file downloaded from the IP list maintainer
@@ -72,7 +77,11 @@ sudo update-ipsets
 
 The default is `PARALLEL_DNS_QUERIES=10`.
 
-You can also put options in its configuration file. The default configuration is `/etc/firehol/update-ipsets.conf`. In our example, the configuration file should contain:
+You can also put options in its configuration file.
+
+The default configuration for `root` is `/etc/firehol/update-ipsets.conf`, for all other users is `~/.update-ipsets/update-ipsets.conf`.
+
+In our example, the configuration file should contain:
 
 ```txt
 PARALLEL_DNS_QUERIES=50
@@ -82,7 +91,7 @@ PARALLEL_DNS_QUERIES=50
 
 # Updating the ipsets in kernel
 
-`update-ipsets` will do this by itself, automatically!
+When running as `root`, `update-ipsets` will do this by itself, automatically!
 
 If it finds an ipset named with the name of an IP list, it will update it automatically when the IP List is updated.
 
@@ -110,7 +119,7 @@ If at any step there is a failure, the operation is aborted (all temporary resou
 
 The whole operation has been designed so that there will be no disruption at all at your firewall.
 
-Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets in kernel even if they are created by hand or another netfilter based firewall solution. The only condition is to have the same NAME and of course ipset type.
+Keep in mind that the above are not [FireHOL](http://firehol.org) specific. `update-ipsets` will update the ipsets  in kernel (when running as `root`) even if they are created by hand or another netfilter based firewall solution. The only condition is to have the same NAME and of course ipset type.
 
 Since `update-ipsets` uses `iprange`, it also optimizes `hash:net` ipsets for optimal kernel performance. For more information about this optimization check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)**.
 
@@ -118,7 +127,7 @@ Since `update-ipsets` uses `iprange`, it also optimizes `hash:net` ipsets for op
 
 # update-ipsets configuration
 
-The default configuration file is `/etc/firehol/update-ipsets.conf`.
+The default configuration file for `root` is `/etc/firehol/update-ipsets.conf`. For all other users is `~/.update-ipsets/update-ipsets.conf`.
 
 You can override this path using the option `-f`, like this:
 
@@ -217,3 +226,10 @@ Keep in mind that increasing this too much may hit a quota on the name server, w
 The defaults are: `IPSET_REDUCE_FACTOR=20` and `IPSET_REDUCE_ENTRIES=65536`.
 
 Check **[iprange: optimizing ipsets for iptables](https://github.com/firehol/firehol/wiki/iprange:-optimizing-ipsets-for-iptables)** for more information and a demonstration of how this works.
+
+### IPSETS_APPLY
+
+`IPSETS_APPLY` enables or disables the automatic ipsets update in the kernel.
+
+* The default for `root` is `1`.
+* The default for any other user is `0`. Keep in mind that enabling this for non `root` users will not work. The kernel will not allow any other user to update the ipsets.
