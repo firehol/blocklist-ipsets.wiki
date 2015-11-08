@@ -63,7 +63,7 @@ curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 
 #### Run it!
 
-The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
+The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to force it to rebuild the web files.
 
 We do this with the `-r` option:
 
@@ -72,4 +72,3 @@ update-ipsets -r
 ```
 
 That's all! Now go to your web server and check it. You have the site too!
-
