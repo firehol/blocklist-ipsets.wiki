@@ -160,25 +160,21 @@ sudo update-ipsets -f /path/to/other/configuration/file
 
 `IGNORE_REPEATING_DOWNLOAD_ERRORS` is the number consecutive download errors to be ignored and favoured. After these many consecutive download errors, the refresh frequency of the IP list will be incremented.
 
-Lets take an example: IP list X has a refresh frequency of 20 minutes. The web server of the maintainer is down, so we cannot download it. We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=10`. This is what will happen:
+Let's take an example:
+
+> IP list X has a refresh frequency of 20 minutes. The web server of the maintainer is down, so we cannot download it. We have set `IGNORE_REPEATING_DOWNLOAD_ERRORS=5`.
+
+This is what will happen:
 
 failed try|next try in minutes
 :---:|:---:
-1|10 (20 /2)
-2|10 (20 /2)
-3|10 (20 /2)
-4|10 (20 /2)
-5|10 (20 /2)
-6|10 (20 /2)
-7|10 (20 /2)
-8|10 (20 /2)
-9|10 (20 /2)
-10|10 (20 /2)
-11|40 (20 * 2)
-12|60 (20 * 3)
-13|80 (20 * 4)
-14|100 (20 * 5)
-15|120 (20 * 6)
-16|140 (20 * 7)
-
-
+**1**|**10** = 20 / 2
+**2**|**10** = 20 / 2
+**3**|**10** = 20 / 2
+**4**|**10** = 20 / 2
+**5**|**10** = 20 / 2
+*6*|**20** = 20 * 1
+*7*|**40** = 20 * 2
+*8*|**60** = 20 * 3
+*9*|**80** = 20 * 4
+*10*|**100** = 20 * 5
