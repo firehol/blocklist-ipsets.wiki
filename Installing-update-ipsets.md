@@ -50,7 +50,7 @@ To run it, use something like this:
 update-ipsets enable dshield
 ```
 
-Keep in mind `update-ipsets` supports running as either `root` or any normal user.
+Keep in mind `update-ipsets` supports running as both `root` and any normal user.
 
 Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
 
