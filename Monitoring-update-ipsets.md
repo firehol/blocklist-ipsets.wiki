@@ -13,7 +13,7 @@ Here are the data needed:
  * the overlaps between all ipsets for each ipset, in JSON ([example](http://iplists.firehol.org/firehol_level1_comparison.json))
  * a description of each ipset, in JSON ([example](http://iplists.firehol.org/firehol_level1.json))
  * a list of all available ipsets, in JSON ([example](http://iplists.firehol.org/all-ipsets.json))
- * a SEO sitemap, in XML ([example](http://iplists.firehol.org/sitemap.xml))
+ * a sitemap, in XML ([example](http://iplists.firehol.org/sitemap.xml))
 
 `update-ipsets` can provide all these!
 
