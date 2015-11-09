@@ -2,7 +2,7 @@
 
 With `update-ipsets`, you can have the same site, with your IP lists, running on your web server! Having this site with your data allows you to monitor the ipsets as they are updated on your server.
 
-The site is a **single static web page**, but it needs some data. There is no database server involved! All the data exist as static JSON, CSV and XML documents.
+The site is a **single static web page**, but it needs some data. There is no database server involved. All the data exist as static JSON, CSV and XML documents.
 
 Here are the data needed:
 
