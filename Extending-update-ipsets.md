@@ -15,7 +15,14 @@ Here is what each of these files can contain:
 IP lists are defined with the `update` command.
 This is the template:
 
-### update `name` `mins` `history` `ipv` `limit` `url` `processor` `category` `info` `maintainer` `maintainer_url`
+```sh
+update `name` `mins` `history` `ipv` `limit` \
+    `url` \
+    `processor` \
+    `category` \
+    `info` \
+    `maintainer` `maintainer_url`
+```
 
 #### `name`
 
