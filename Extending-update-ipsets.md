@@ -54,6 +54,14 @@ Only `ipv4` is supported at the moment.
 
 It can be:
 
-- `ip` to keep only the single IPs found in the source file. The generated file will have the suffix `.ipset`.
-- `net` to keep only subnets found in the source file, ignoring single IPs. The generated file will the suffix `.netset`
-- `both` to keep both single IPs and subnets found in the source file. The generated file will the suffix `.netset`
+- `ip` to keep only the single IPs found in the source file.
+
+    The generated file will have the suffix `.ipset`.
+
+- `net` to keep only subnets found in the source file, ignoring single IPs.
+
+    The generated file will the suffix `.netset`
+
+- `both` to keep both single IPs and subnets found in the source file.
+
+    The generated file will the suffix `.netset`
