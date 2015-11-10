@@ -90,8 +90,14 @@ processor <source_file > ips_and_subnets
 There are many processors already present in `update-ipsets` which you can use:
 
 processor|description
-:-------:|:----------
+--------:|:----------
 trim|remove leading, trailing and multiple spaces and tabs from the file, remove empty lines
 remove_comments|remove anything after a `#` and also `trim`
 remove_comments_semi_colon|remove anything after a `;` and also `trim`
+gz_remove_comments|like `remove_comments` for gzip compressed files
+snort_alert_rules_to_ipv4|extract IPs and subnets from snort alert rules
+pix_deny_rules_to_ipv4|extract IPs and subnets from Cisco PIX access list deny rules
+extract_ipv4_from_any_file|extract IPs and subnets from any text file
+hostname_resolver|convert a list of hostnames to IPs by doing parallel DNS queries
 
+Internally, there is also the infrastructure for an XML parser. You can check the `parse_rss_rosinstrument`, `parse_rss_proxy`, etc processors in the `update-ipsets` source.
