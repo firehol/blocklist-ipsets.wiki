@@ -82,7 +82,6 @@ make -o iprange -O3 -pthread iprange.c
 sudo cp iprange /usr/bin/
 
 # install update-ipsets to your system
-
 sudo cp update-ipsets.in /usr/sbin/update-ipsets
 
 ```
