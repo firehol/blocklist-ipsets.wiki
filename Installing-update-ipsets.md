@@ -52,7 +52,11 @@ The above installs the development version of [FireHOL](http://firehol.org) on y
 To run it, use something like this:
 
 ```sh
+# enable an ip list
 update-ipsets enable dshield
+
+# update all enabled lists
+update-ipsets
 ```
 
 Keep in mind `update-ipsets` supports running as both `root` and any normal user.
