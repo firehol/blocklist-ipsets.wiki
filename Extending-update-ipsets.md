@@ -21,7 +21,8 @@ update name mins aggregation ipv keep \
     processor \
     category \
     info \
-    maintainer maintainer_url
+    maintainer maintainer_url \
+    other options
 ```
 
 #### `name`
@@ -65,3 +66,23 @@ It can be:
 - `both` to keep both single IPs and subnets found in the source file.
 
     The generated file will the suffix `.netset`
+
+#### `url`
+
+It is the URL to download the IP list from.
+
+`update-ipsets` supports custom downloaders. The default supports downloading HTTP and HTTPS urls.
+
+#### `processor`
+
+The `processor` is a BASH function or external command that should input the source file and output the IPs or subnets it contains.
+
+The `processor` is used the same way pipes work. Something like this:
+
+```sh
+cat source_file | processor > ips_and_subnets
+
+# or
+
+processor <source_file > ips_and_subnets
+```
