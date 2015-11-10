@@ -163,12 +163,28 @@ The default is `/tmp`.
 
 #### ERRORS_DIR
 
-`ERRORS_DIR` is used for storing downloaded IP list files that failed to be processed.
+`ERRORS_DIR` is used for storing downloaded IP list files that failed to be applied to kernel.
 
 * When run as `root`, the default is `/etc/firehol/ipsets/errors`.
 * When run as any other user, the default is `~/ipsets/errors`.
 
 If you set it to empty, this feature will be disabled.
+
+#### LIB_DIR
+
+`LIB_DIR` is primarily used for storing data that calculate age and retention policy of IP lists. `update-ipsets` may also store other state information in this directory.
+
+The age and retention calculations do not take place, unless you also enable [Monitoring](Monitoring-update-ipsets).
+
+* When run as `root`, the default is `/var/lib/update-ipsets`.
+* When run as any other user, the default is `~/.update-ipsets/lib`.
+
+#### CACHE_DIR
+
+`CACHE_DIR` is used by `update-ipsets` download managers to cache data they need.
+
+* When run as `root`, the default is `/var/cache/update-ipsets`.
+* When run as any other user, the default is `~/.update-ipsets/cache`.
 
 #### MAX_CONNECT_TIME
 
