@@ -28,8 +28,6 @@ You have to configure a directory and download two files from [iplists.firehol.o
 `WEB_DIR` is the directory where the web files will be saved.
 It should be under the directory structure of your web server, so that they can be served.
 
-Edit the `update-ipsets` configuration file and set these according to your system:
-
 If you run `update-ipsets` as `root`:
 
 ```sh
