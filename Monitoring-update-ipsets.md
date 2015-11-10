@@ -21,7 +21,7 @@ Here are the data needed:
 
 # How to enable it?
 
-You have to configure two directories and download two files from [iplists.firehol.org](http://iplists.firehol.org).
+You have to configure a directory and download two files from [iplists.firehol.org](http://iplists.firehol.org).
 
 #### WEB_DIR
 
@@ -34,25 +34,12 @@ Edit the `update-ipsets` configuration file and set these according to your syst
 ```sh
 WEB_DIR="/var/www/localhost/htdocs/iplists"
 WEB_OWNER="apache:apache"
-WEB_URL="http://yourserver/iplists/?ipset="
 ```
 
 The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
 
-If you are not running `update-ipsets` as `root`, set `WEB_OWNER` to your username.
+If you are not running `update-ipsets` as `root`, set `WEB_OWNER` to your username (or don't set it at all).
 
-
-#### LIB_DIR
-
-`LIB_DIR` is the directory where the age, retention, history, changeset data will be kept.
-
-Edit the `update-ipsets` configuration file and set these to your needs:
-    
-```sh
-LIB_DIR="/var/lib/update-ipsets"
-```
-
-The `LIB_DIR` has to exist and `update-ipsets` has to have read/write permissions to it.
 
 #### Download a few files
 
