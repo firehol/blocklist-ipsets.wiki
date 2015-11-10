@@ -86,3 +86,12 @@ cat source_file | processor > ips_and_subnets
 
 processor <source_file > ips_and_subnets
 ```
+
+There are many processors already present in `update-ipsets` which you can use:
+
+processor|description
+:-------:|:----------
+trim|remove leading, trailing and multiple spaces and tabs from the file, remove empty lines
+remove_comments|remove anything after a `#` and also `trim`
+remove_comments_semi_colon|remove anything after a `;` and also `trim`
+
