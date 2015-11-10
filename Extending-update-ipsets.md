@@ -117,6 +117,6 @@ category|description
 **geolocation**|The IP lists in this category are used for geolocation.
 **malware**|The IPs listed are known for hosting malware, botnets, worms, drones, or somehow participating in related cyber crime activities.
 **organizations**|The IP lists track the IP address space of organizations.
-**reputation**|The IPs listed have somehow bad reputation. There is no clear evidence of abuse, attack or malware.
+**reputation**|The IPs listed have somehow bad reputation. There is no clear evidence of abuse, attack or malware. IP lists that track connection failures to certain services using firewall or IDS logs are an example.
 **spam**|The IPs listed are related to e-mail (SMTP) spamming.
 **unroutable**|The IPs listed should not be routable in the Internet.
