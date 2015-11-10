@@ -54,7 +54,7 @@ Only `ipv4` is supported at the moment.
 
 It can be:
 
-- `ip` to keep only the single IPs found in the source file.
+- `ip` to keep only the single IPs found in the source file. If the source file includes also subnets, these will be filtered out.
 
     The generated file will have the suffix `.ipset`.
 
