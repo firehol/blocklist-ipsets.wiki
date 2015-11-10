@@ -84,7 +84,7 @@ cat source_file | processor > ips_and_subnets
 
 # or
 
-processor <source_file > ips_and_subnets
+processor < source_file > ips_and_subnets
 ```
 
 There are many processors already present in `update-ipsets` which you can use:
