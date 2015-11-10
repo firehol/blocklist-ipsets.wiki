@@ -51,7 +51,7 @@ echo "WEB_DIR=${HOME}/public_html" >>~/.update-ipsets/firehol/update-ipsets.conf
 mkdir ${HOME}/public_html
 ```
 
-#### Download a few files
+#### Download site static files
 
 Step into `WEB_DIR` and do these:
 
@@ -127,3 +127,13 @@ This is how I run the site too.
 #### Goodies...
 
 The site you will host, will share the discussions with [iplists.firehol.org](http://iplists.firehol.org), so everyone installing `update-ipsets` is connected to each other via the site comments engine.
+
+
+#### Custom info per IP lists
+
+The site supports custom information per IP list to be shown the `About` section.
+
+To use this feature, you create simple HTML fragment files (without any header, footer, etc) in `WEB_DIR` with the content you like.
+
+The content for `firehol_level1` is `${WEB_DIR}/firehol_level1.html`.
+Similarly for all other IP lists.
