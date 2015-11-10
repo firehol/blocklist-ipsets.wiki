@@ -17,13 +17,13 @@ This is the template:
 
 **update** `name` `mins` `history` `ipv` `limit` `url` `processor` `category` `info` `maintainer` `maintainer_url`
 
-#### name
+#### `name`
 
 Is the `name` of the IP list.
 
 The `name` uniquely identifies the IP list and controls the filenames that will be generated.
 
-#### mins
+#### `mins`
 
 `mins` is the update frequency of the list, in minutes. `update-ipsets` will not attempt to download again an IP list if `mins` minutes have not passed since the modification time of the last downloaded file.
 
