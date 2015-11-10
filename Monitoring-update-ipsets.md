@@ -65,14 +65,30 @@ curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 
 These two files are the whole of it. The entire site.
 
+#### Enable geolocation providers
+
+Run this to enable the geolocation providers (used for the country maps):
+
+```sh
+update-ipsets enable geolite2_country ipdeny_country ip2location_country
+```
+
+#### Enable the firehol_level1 IP list
+
+Run this to enable the firehol_level1 IP lists (used as the default ipset for the site):
+
+```sh
+update-ipsets enable bambenek_c2 cta_cryptowall dshield feodo fullbogons palevo spamhaus_drop spamhaus_edrop sslbl zeus_badips firehol_level1
+```
+
 #### Run it!
 
 The last step is to run `update-ipsets` to populate all information in these directories. It will do it automatically on every run from now on, but the first time we have to tell it to rebuild the web files.
 
-We do this with the `-r` option. The `--enable-all` option is needed so that `update-ipsets` will download all the ip lists needed for geolocation, the firehol_level1 ipset which is used for the home page, etc.
+We do this with the `-r` option.
 
 ```sh
-update-ipsets -r --enable-all
+update-ipsets -r
 ```
 
 That's all! Now go to your web server and check it. **You have the site too!**
