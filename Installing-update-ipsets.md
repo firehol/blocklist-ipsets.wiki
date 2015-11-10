@@ -25,19 +25,24 @@ git clone https://github.com/firehol/firehol.git firehol.git
 cd firehol.git
 
 # configure it:
-sudo ./autogen.sh
+./autogen.sh
 
 # make sure autogen.sh completes successfully
 
 # then run:
-sudo ./configure --prefix=/usr --disable-man --disable-doc
+./configure --prefix=/usr --disable-man --disable-doc
 
 # make sure configure completes successfully
 # (of course you can omit --disable-man and --disable-doc
 # though, man and doc generation have a few more package dependencies)
 
+# build it
+make CFLAGS="-O3"
+
+# make sure it completes successfully.
+
 # install it
-sudo make CFLAGS="-O3" install
+sudo make install
 
 # make sure it completes successfully.
 ```
@@ -70,19 +75,16 @@ git clone https://github.com/firehol/firehol.git firehol.git
 # cd to it
 cd firehol.git
 
-# don't configure or build it
-
-# use this:
+# compile iprange by hand
 cd sbin
 make -o iprange -O3 -pthread iprange.c
 
-# you will have to install iprange to your system
+# install iprange to your system
 sudo cp iprange /usr/bin/
 
-# In the same directory there is a file called update-ipsets.in
-# install this file too:
+# install update-ipsets to your system
 
-sudo cp update-ipsets.in /usr/bin/update-ipsets
+sudo cp update-ipsets.in /usr/sbin/update-ipsets
 
 ```
 
