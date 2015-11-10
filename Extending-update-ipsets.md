@@ -100,4 +100,23 @@ pix_deny_rules_to_ipv4|extract IPs (not subnets) from Cisco PIX access list deny
 extract_ipv4_from_any_file|extract IPs (not subnets) from any text file
 hostname_resolver|convert a list of hostnames to IPs by doing parallel DNS queries
 
-Internally, there is also the infrastructure for an XML parser. You can check the `parse_rss_rosinstrument`, `parse_rss_proxy`, etc processors in the `update-ipsets` source.
+You can find a lot more processors in the `update-ipsets` source.
+There is even an XML parser for BASH. You can check the `parse_rss_rosinstrument`, `parse_rss_proxy`, etc processors in the `update-ipsets` source.
+
+#### `category`
+
+You can define any category you like.
+
+I have categorized all IP lists so far in these categories:
+
+category|description
+--------|-----------
+abuse|The IPs have been reported for some kind of abuse. Abuse is not an attack.
+anonymizers|The IPs are used by other parties for hiding their real identity.
+attacks|The IPs have been reported to actively try to crack, attack, take control, penetrate a remote system.
+geolocation|The IP lists in this category are used for geolocation.
+malware|The IPs listed are known for hosting malware or botnets.
+organizations|The IP lists track the IP address space of organizations.
+reputation|The IPs listed have somehow bad reputation. There is no clear evidence of abuse, attack or malware.
+spam|The IPs listed are related to e-mail (SMTP) spamming.
+unroutable|The IPs listed should not be routable in the Internet.
