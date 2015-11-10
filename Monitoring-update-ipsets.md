@@ -30,16 +30,28 @@ It should be under the directory structure of your web server, so that they can 
 
 Edit the `update-ipsets` configuration file and set these according to your system:
 
+If you run `update-ipsets` as `root`:
 
 ```sh
+# create /etc/firehol/update-ipsets.conf
+cat >>/etc/firehol/update-ipsets.conf <<EOF
 WEB_DIR="/var/www/localhost/htdocs/iplists"
 WEB_OWNER="apache:apache"
+EOF
+
+# create the web directory
+mkdir /var/www/localhost/htdocs/iplists
 ```
 
-The `WEB_DIR` has to exist and `update-ipsets` has to have write permissions to it.
+If you run `update-ipsets` as any other user and you use the `USERDIR` module of apache:
 
-If you are not running `update-ipsets` as `root`, set `WEB_OWNER` to your username (or don't set it at all).
+```sh
+# create /etc/firehol/update-ipsets.conf
+echo "WEB_DIR=${HOME}/public_html" >>~/.update-ipsets/firehol/update-ipsets.conf
 
+# create the web directory
+mkdir ${HOME}/public_html
+```
 
 #### Download a few files
 
@@ -101,4 +113,3 @@ This is how I run the site too.
 #### Goodies...
 
 The site you will host, will share the discussions with [iplists.firehol.org](http://iplists.firehol.org), so everyone installing `update-ipsets` is connected to each other via the site comments engine.
-
