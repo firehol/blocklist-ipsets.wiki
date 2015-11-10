@@ -24,19 +24,19 @@ git clone https://github.com/firehol/firehol.git firehol.git
 # cd to it:
 cd firehol.git
 
-# configure it:
+# prepare autoconf:
 ./autogen.sh
 
 # make sure autogen.sh completes successfully
 
-# then run:
+# run configure for building it:
 ./configure --prefix=/usr --disable-man --disable-doc
 
 # make sure configure completes successfully
 # (of course you can omit --disable-man and --disable-doc
 # though, man and doc generation have a few more package dependencies)
 
-# build it
+# build it (-O3 is for best performance)
 make CFLAGS="-O3"
 
 # make sure it completes successfully.
