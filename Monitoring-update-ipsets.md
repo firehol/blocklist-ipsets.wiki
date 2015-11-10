@@ -51,6 +51,8 @@ echo "WEB_DIR=${HOME}/public_html" >>~/.update-ipsets/firehol/update-ipsets.conf
 mkdir ${HOME}/public_html
 ```
 
+---
+
 #### Download site static files
 
 Step into `WEB_DIR` and do these:
@@ -65,6 +67,8 @@ curl -o typeahead.css 'http://iplists.firehol.org/typeahead.css'
 
 These two files are the whole of it. The entire site.
 
+---
+
 #### Enable geolocation providers
 
 Run this to enable the geolocation providers (used for the country maps):
@@ -73,6 +77,8 @@ Run this to enable the geolocation providers (used for the country maps):
 update-ipsets enable geolite2_country ipdeny_country ip2location_country
 ```
 
+---
+
 #### Enable the firehol_level1 IP list
 
 Run this to enable the firehol_level1 IP lists (used as the default ipset for the site):
@@ -80,6 +86,8 @@ Run this to enable the firehol_level1 IP lists (used as the default ipset for th
 ```sh
 update-ipsets enable bambenek_c2 cta_cryptowall dshield feodo fullbogons palevo spamhaus_drop spamhaus_edrop sslbl zeus_badips firehol_level1
 ```
+
+---
 
 #### Run it!
 
@@ -95,7 +103,20 @@ That's all! Now go to your web server and check it. **You have the site too!**
 
 You can keep your `update-ipsets` command running as before (e.g. in cron). You will notice that `update-ipsets` now makes a few more passes on the downloaded ipsets to calculate all the data needed for the site.
 
-#### Publish it!
+---
+
+#### OPTIONAL: Custom content per IP list
+
+The site supports custom information per IP list to be shown the `About` section.
+
+To use this feature, you create simple HTML fragment files (without any header, footer, etc) in `WEB_DIR` with the content you like.
+
+The content for `firehol_level1` is `${WEB_DIR}/firehol_level1.html`.
+Similarly for all other IP lists.
+
+---
+
+#### OPTIONAL: Publish it!
 
 If you want to publish it at github-pages, `update-ipsets` can help in this area too!
 
@@ -128,12 +149,3 @@ This is how I run the site too.
 
 The site you will host, will share the discussions with [iplists.firehol.org](http://iplists.firehol.org), so everyone installing `update-ipsets` is connected to each other via the site comments engine.
 
-
-#### Custom info per IP lists
-
-The site supports custom information per IP list to be shown the `About` section.
-
-To use this feature, you create simple HTML fragment files (without any header, footer, etc) in `WEB_DIR` with the content you like.
-
-The content for `firehol_level1` is `${WEB_DIR}/firehol_level1.html`.
-Similarly for all other IP lists.
