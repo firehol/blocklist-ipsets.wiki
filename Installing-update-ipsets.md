@@ -61,7 +61,7 @@ Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
 
 ---
 
-# Install update-ipsets (without FireHOL)
+# Install update-ipsets (without autoconf)
 
 If you don't want to install the development version of [FireHOL](http://firehol.org), you can follow this procedure:
 
