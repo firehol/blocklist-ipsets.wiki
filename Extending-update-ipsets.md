@@ -16,12 +16,12 @@ IP lists are defined with the `update` command.
 This is the template:
 
 ```sh
-update `name` `mins` `history` `ipv` `limit` \
-    `url` \
-    `processor` \
-    `category` \
-    `info` \
-    `maintainer` `maintainer_url`
+update name mins history ipv keep \
+    url \
+    processor \
+    category \
+    info \
+    maintainer maintainer_url
 ```
 
 #### `name`
