@@ -72,11 +72,10 @@ cd
 # download firehol
 git clone https://github.com/firehol/firehol.git firehol.git
 
-# cd to it
-cd firehol.git
+# cd to sbin directory in firehol
+cd firehol.git/sbin
 
 # compile iprange by hand
-cd sbin
 make -o iprange -O3 -pthread iprange.c
 
 # install iprange to your system
