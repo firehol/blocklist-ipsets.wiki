@@ -110,7 +110,7 @@ You can define any category you like.
 I have categorized all IP lists in these categories:
 
 category|description
---------|-----------
+:------:|-----------
 **abuse**|The IPs have been reported for some kind of abuse. Abuse is not an attack. It may be forum spamming, excessive or bad use for something, etc.
 **anonymizers**|The IPs are used by other parties for hiding their real identity. Open proxies, VPN providers, etc fall into this category.
 **attacks**|The IPs have been reported to actively try to crack, attack, take control, penetrate, of DDoS a remote system or service.
