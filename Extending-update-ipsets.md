@@ -16,7 +16,7 @@ IP lists are defined with the `update` command.
 This is the template:
 
 ```sh
-update name mins history ipv keep \
+update name mins aggregation ipv keep \
     url \
     processor \
     category \
@@ -32,6 +32,28 @@ The `name` uniquely identifies the IP list and controls the filenames that will 
 
 #### `mins`
 
-`mins` is the update frequency of the list, in minutes. `update-ipsets` will not attempt to download again an IP list if `mins` minutes have not passed since the modification time of the last downloaded file.
+`mins` is the update frequency of the list, in minutes. `update-ipsets` will not attempt to download again an IP list if `mins` minutes have not passed since the **modification time** of the last downloaded file.
 
-The modification time of the file at the maintainer's site is copied to the local file when it is downloaded. For example, if you download IP list named `A`, the file `A.source` that will be generated will have the modification time of the file as it is stored at the maintainer's site.
+The **modification time** of the file at the maintainer's site is copied to the local file when it is downloaded. For example, if you download IP list named `A`, the file `A.source` that will be generated will have the modification time of the file as it is stored at the maintainer's site.
+
+#### `aggregation`
+
+`aggregation` is a list of durations in minutes that the ip list should be aggregated.
+
+You can disable aggregation, by setting this parameter to `0`.
+
+Example values: `"$[24*60] $[7*24*60] $[30*24*60]"` to enable **daily**, **weekly** and **monthly** aggregations.
+
+#### `ipv`
+
+It can be `ipv4` or `ipv6`.
+
+Only `ipv4` is supported at the moment.
+
+#### `keep`
+
+It can be:
+
+- `ip` to keep only the single IPs found in the source file. The generated file will have the suffix `.ipset`.
+- `net` to keep only subnets found in the source file, ignoring single IPs. The generated file will the suffix `.netset`
+- `both` to keep both single IPs and subnets found in the source file. The generated file will the suffix `.netset`
