@@ -14,7 +14,7 @@ In this site we analyze all IP Lists, to find their history, age of IPs included
 
 # **Downloading IP lists**
 
-Using `update-ipsets` you can download all the IP lists, in a common format, directly from the maintainers' sites, to your computer.
+Using `update-ipsets` you can download all the IP lists, in a common format, **directly from the maintainers' sites, to your computer**.
 
 Read the page **[Downloading IP Lists](Downloading-IP-Lists)** to find out how.
 
