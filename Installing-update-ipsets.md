@@ -30,7 +30,7 @@ cd firehol.git
 # make sure autogen.sh completes successfully
 
 # run configure for building it:
-./configure --prefix=/usr --disable-man --disable-doc
+./configure --prefix=/usr --sysconfdir=/etc --disable-man --disable-doc
 
 # make sure configure completes successfully
 # (of course you can omit --disable-man and --disable-doc
