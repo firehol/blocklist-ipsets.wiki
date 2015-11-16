@@ -18,33 +18,37 @@ This is a quick guide to install it:
 # cd somewhere
 cd /tmp
 
+# download and install iprange from github
+git clone https://github.com/firehol/iprange.git iprange.git
+cd iprange.git
+
+./autogen.sh
+# make sure it completed successfully
+
+./configure --prefix=/usr CFLAGS="-march=native -O3"
+# make sure it completed successfully
+
+make
+# make sure it completed successfully
+
+sudo make install
+# make sure it completed successfully
+
 # download FireHOL source from github
 git clone https://github.com/firehol/firehol.git firehol.git
-
-# cd to it:
 cd firehol.git
 
-# prepare autoconf:
 ./autogen.sh
+# make sure it completed successfully
 
-# make sure autogen.sh completes successfully
-
-# run configure for building it:
 ./configure --prefix=/usr --sysconfdir=/etc --disable-man --disable-doc
+# make sure it completed successfully
 
-# make sure configure completes successfully
-# (of course you can omit --disable-man and --disable-doc
-# though, man and doc generation have a few more package dependencies)
+make
+# make sure it completed successfully
 
-# build it (-O3 is for best performance)
-make CFLAGS="-O3"
-
-# make sure it completes successfully.
-
-# install it
 sudo make install
-
-# make sure it completes successfully.
+# make sure it completed successfully
 ```
 
 The above installs the development version of [FireHOL](http://firehol.org) on your computer, which includes the latest `update-ipsets`.
@@ -62,32 +66,3 @@ update-ipsets
 Keep in mind `update-ipsets` supports running as both `root` and any normal user.
 
 Check [Downloading IP Lists](downloading-ip-lists) to learn how to use it.
-
----
-
-# Install update-ipsets (without autoconf)
-
-If you don't want to install the development version of [FireHOL](http://firehol.org), you can follow this procedure:
-
-```sh
-# cd to your home
-cd
-
-# download firehol
-git clone https://github.com/firehol/firehol.git firehol.git
-
-# cd to sbin directory in firehol
-cd firehol.git/sbin
-
-# compile iprange by hand
-make -o iprange -O3 -pthread iprange.c
-
-# install iprange to your system
-sudo cp iprange /usr/bin/
-
-# install update-ipsets to your system
-sudo cp update-ipsets.in /usr/sbin/update-ipsets
-
-```
-
-You have now installed `iprange` and `update-ipsets` without FireHOL.
