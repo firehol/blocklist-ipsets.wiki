@@ -45,10 +45,10 @@ If you run `update-ipsets` as any other user and you use the `USERDIR` module of
 
 ```sh
 # create /etc/firehol/update-ipsets.conf
-echo "WEB_DIR=${HOME}/public_html" >>~/.update-ipsets/firehol/update-ipsets.conf
+echo "WEB_DIR=${HOME}/public_html/iplists" >>~/.update-ipsets/firehol/update-ipsets.conf
 
 # create the web directory
-mkdir ${HOME}/public_html
+mkdir -p ${HOME}/public_html/iplists
 ```
 
 ---
