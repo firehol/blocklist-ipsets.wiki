@@ -18,8 +18,11 @@ This is a quick guide to install it:
 # cd somewhere
 cd /tmp
 
-# download and install iprange from github
+# download iprange and firehol from github
 git clone https://github.com/firehol/iprange.git iprange.git
+git clone https://github.com/firehol/firehol.git firehol.git
+
+# install iprange
 cd iprange.git
 
 ./autogen.sh
@@ -34,9 +37,8 @@ make
 sudo make install
 # make sure it completed successfully
 
-# download FireHOL source from github
-git clone https://github.com/firehol/firehol.git firehol.git
-cd firehol.git
+# install firehol
+cd ../firehol.git
 
 ./autogen.sh
 # make sure it completed successfully
