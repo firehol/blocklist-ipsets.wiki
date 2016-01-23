@@ -28,7 +28,7 @@ cd iprange.git
 ./autogen.sh
 # make sure it completed successfully
 
-./configure --prefix=/usr CFLAGS="-march=native -O3"
+./configure --prefix=/usr CFLAGS="-march=native -O3" --disable-man
 # make sure it completed successfully
 
 make
