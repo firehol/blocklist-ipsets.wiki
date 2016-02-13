@@ -7,7 +7,7 @@ To use these ipsets with an iptables firewall, you generally have to go through 
 
 Your firewalling solution should take care of the first 3. `update-ipsets` will take care of the 4th.
 
-If you use `firehol`, all of them are handled entirely by it.
+If you use `firehol`, all of them are handled entirely by it (check **[this wiki](https://github.com/firehol/firehol/wiki/Working-with-IPSETs)** entry.
 
 If you don't use firehol, please consult the manual of the firewall on how to handle the first 3.
 
