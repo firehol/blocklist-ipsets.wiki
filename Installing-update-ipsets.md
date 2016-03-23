@@ -13,12 +13,12 @@ The following procedure installs [FireHOL](http://firehol.org) to your computer.
 The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`.
 
 You need to have a basic build environment in place. You will need packages like
-`git`, `make`, `gcc`, `autoconf`, `autogen`, `automake`, `pgk-config`, etc.
+`git`, `make`, `gcc`, `autoconf`, `autogen`, `automake`, `pgk-config`, curl, etc.
 
 To install them in debian/ubuntu, you need to run:
 
 ```sh
-apt-get install zlib1g-dev gcc make git autoconf autogen automake pkg-config
+apt-get install zlib1g-dev gcc make git autoconf autogen automake pkg-config curl
 ```
 
 This is a quick guide to install it:
