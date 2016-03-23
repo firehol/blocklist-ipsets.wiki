@@ -13,7 +13,7 @@ The following procedure installs [FireHOL](http://firehol.org) to your computer.
 The [FireHOL repo](https://github.com/firehol/firehol/) includes `update-ipsets`.
 
 You need to have a basic build environment in place. You will need packages like
-`git`, `make`, `gcc`, `autoconf`, `autogen`, `automake`, `pgk-config`, curl, etc.
+`git`, `make`, `gcc`, `autoconf`, `autogen`, `automake`, `pgk-config`, `curl`, `ipset`, etc.
 
 To install them in debian/ubuntu, you need to run:
 
