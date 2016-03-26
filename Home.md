@@ -9,6 +9,8 @@ In this site we analyze all IP Lists, to find their history, age of IPs included
 >
 > You should not use the ipsets in this repo in production systems.
 > **YOU SHOULD ALWAYS DOWNLOAD THE IP LISTS DIRECTLY FROM THEIR MAINTAINERS**.
+>
+> `update-ipsets` can do this for you! Read on...
 
 # **Downloading IP lists**
 
