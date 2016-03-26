@@ -2,9 +2,7 @@
 
 You can use `update-ipsets` without [FireHOL](http://firehol.org). `update-ipsets` does not depend on it. You have to install it to your computer though.
 
-`update-ipsets` is a new member of the [FireHOL](http://firehol.org) suite. It has not been released yet. So, even if you already use [FireHOL](http://firehol.org), you have to download the latest development version of it to have `update-ipsets`.
-
-The following procedure installs [FireHOL](http://firehol.org) to your computer.
+`update-ipsets` is a new member of the [FireHOL](http://firehol.org) suite. It is part of FireHOL v3+. You can also  download the latest development version of it using the following procedure (which will also install the latest version of [FireHOL](http://firehol.org) to your computer).
 
 ---
 
