@@ -58,6 +58,9 @@ make
 
 sudo make install
 # make sure it completed successfully
+
+# Create the default RUN_PARENT_DIR='/usr/var/run' who is set in '/etc/firehol/update-ipsets.conf'
+mkdir -p /usr/var/run
 ```
 
 The above installs the development version of [FireHOL](http://firehol.org) on your computer, which includes the latest `update-ipsets`.
