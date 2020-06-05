@@ -16,8 +16,7 @@ You need to have a basic build environment in place. You will need packages like
 To install them in debian/ubuntu, you need to run:
 
 ```sh
-sudo apt-get install zlib1g-dev gcc make git autoconf autogen automake pkg-config curl ipset
-```
+sudo apt-get install autoconf autogen automake curl gcc git ipset kmod make pkg-config procps traceroute zlib1g-dev```
 
 This is a quick guide to install it:
 
