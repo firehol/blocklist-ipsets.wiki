@@ -1,4 +1,4 @@
-`update-ipsets` maintains the site [iplists.firehol.org](http://iplists.firehol.org) by itself.
+`update-ipsets` maintains the site [iplists.firehol.org](https://iplists.firehol.org/) by itself.
 
 With `update-ipsets`, you can have the same site, with your IP lists, running on your web server! Having this site with your data allows you to monitor the ipsets as they are updated on your server.
 
