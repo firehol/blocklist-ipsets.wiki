@@ -90,21 +90,21 @@ If it finds an ipset named with the name of an IP list, it will update it automa
 
 `update-ipsets` goes through the following procedure for each IP list:
 
-   1. **download** the IP list from the maintainer
+1. **download** the IP list from the maintainer
 
     the downloaded file is saved in `/etc/firehol/ipsets` as `NAME.source` - it has the modification date/time of the same file at the maintainer's site
 
-   2. **process** it to extract / normalize its content
+2. **process** it to extract / normalize its content
 
     the result is saved in `/etc/firehol/ipsets` as `NAME.ipset` or `NAME.netset` depending on its contents
 
-   3. if an ipset with the same NAME already exists in kernel, then do all the following:
+3. if an ipset with the same NAME already exists in kernel, then do all the following:
 
-       1. create a **temporary ipset** in kernel
+    1. create a **temporary ipset** in kernel
 
-       2. **load** the contents of NAME.ipset or NAME.netset to the **temporary ipset**
+    2. **load** the contents of NAME.ipset or NAME.netset to the **temporary ipset**
 
-       3. **swap** the temporary and the production ipsets in kernel
+    3. **swap** the temporary and the production ipsets in kernel
 
         this **swap** is an **atomic operation** that is handled by the kernel itself - either it succeeds (and the new ipset is used) or it fails (and the old ipset is left untouched)
 
